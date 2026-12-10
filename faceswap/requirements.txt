@@ -1,0 +1,5 @@
+insightface==2.1
+onnxruntime          # on a computer with an NVIDIA card use onnxruntime-gpu instead
+opencv-python
+numpy
+gradio>=5
