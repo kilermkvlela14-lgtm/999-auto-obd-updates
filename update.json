@@ -1,0 +1,12 @@
+{
+ "versionCode": 20,
+ "versionName": "2.9",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_20.apk",
+ "sha256": "fc799574d6af01657f0e626b3af377fb7d14a95288fb5acf06285bd5fc43a183",
+ "size": 185212,
+ "notes": [
+  "In-app updates: new versions arrive inside the app",
+  "Faster connect screen with 4 clear steps",
+  "Deep scan button on the Diagnostic page"
+ ]
+}
