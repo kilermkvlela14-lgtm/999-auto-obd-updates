@@ -1,15 +1,15 @@
 {
- "versionCode": 30,
- "versionName": "3.9",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_30.apk",
- "sha256": "823883aab0142067ea6c9b741dd3006f62bf60fdda275b4d2888d31f0dcbbdc5",
+ "versionCode": 31,
+ "versionName": "4.0",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_31.apk",
+ "sha256": "758e8e22a151edb1eec7e11a8dfae36d29104c1bcf7e771c6e66c93b71f87f75",
  "size": 254844,
  "notes": [
-  "Whole home page is one fixed window — no more up/down scrolling",
-  "Georgian: the Connect word now fits fully inside the circle"
+  "Home screen title is now 999 Diagnostic; the footer shows only the version",
+  "Data credit moved to Settings"
  ],
  "notes_ka": [
-  "მთავარი გვერდი სრულად ერთ ეკრანზეა — აღარ ასქროლებს ზევით-ქვევით",
-  "ქართულად \"დაკავშირება\" ახლა მთლიანად ჩანს წრეში"
+  "მთავარ გვერდზე ქვედა წარწერა ახლა მხოლოდ ვერსიას აჩვენებს",
+  "სათაური ახლა \"999 Diagnostic\" (999 დიაგნოსტიკა)"
  ]
 }

@@ -150,3 +150,9 @@ Read this first when you continue work on this app. It is uploaded with every up
   is 84px only when the tab bar shows (body.home.tabs), 12px otherwise (connecting state). Connect, Connecting and connected home all have no scroll.
   Tested idle + connecting at 360x640 / 375x667 / 412x915: scroll 0.
 - Georgian Connect button (დაკავშირება) was wider than the circle; html[lang="ka"] .bigcircle now uses 20px, no letter-spacing, so it fits.
+
+## 4.0 (versionCode 31)
+- Home title renamed from "999 Auto" to "999 Diagnostic" (user request). Georgian shows "999 დიაგნოსტიკა" automatically, since EN2KA already
+- Home footer trimmed to just "Version X" (user request); the OBDb CC BY-SA 4.0 attribution moved to Settings → About (license still credited in-app).
+  maps Diagnostic→დიაგნოსტიკა. Only the home .appname (line ~742) changed; the inner-page header still reads "999 AUTO OBD" and the Android
+  launcher label is unchanged.
