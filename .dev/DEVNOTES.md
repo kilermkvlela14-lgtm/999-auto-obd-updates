@@ -104,3 +104,10 @@ Read this first when you continue work on this app. It is uploaded with every up
   ACTION_SEND text to package com.anthropic.claude (falls back to the share sheet, emits 'claudeMissing'). The text is a mechanic question
   plus aiContext() (car, VIN, module, code, status, freeze frame, other codes). Uses the owner's own Claude plan, so no API key is needed.
   A Claude Pro subscription cannot be used by the app itself: only an API key can, so no login or session reuse.
+
+## 3.5 (versionCode 26)
+- At the owner's request, every battery-voltage restriction is removed:
+  - erase: no block below 12.0 V and no "system may be running" question above 13.4 V (eraseGuard keeps only the engine-running / PIN check);
+  - VW coding write: no 12.5 V minimum and no 15.2 V maximum (vwCodingGuard keeps engine-off and the fresh-read / read-back checks);
+  - connect screen: no "battery low, results may be unreliable" note.
+- Battery voltage is still read, logged and shown; the Service battery test still reports a weak battery as a result.

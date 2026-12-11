@@ -1,19 +1,15 @@
 {
- "versionCode": 25,
- "versionName": "3.4",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_25.apk",
- "sha256": "9fcb385906af9930d1282c15f10cf22027ef4d653b561a6b08577680b6a29172",
+ "versionCode": 26,
+ "versionName": "3.5",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_26.apk",
+ "sha256": "a9dd2b85e1cb21a4f325c2c70897fcd6b442027d7c369195b6ed66a94b296851",
  "size": 250748,
  "notes": [
-  "Service page: customer report, service record, car history in one place",
-  "New checks: battery & charging, misfire per cylinder, fuel mixture, inspection readiness",
-  "Service record with next service due, printed on the report",
-  "Ask in the Claude app button on every code: uses your Claude plan, no key needed"
+  "All battery voltage limits removed: erase and coding work at any battery level",
+  "Battery voltage is still shown and logged"
  ],
  "notes_ka": [
-  "სერვისის გვერდი: ანგარიში, მომსახურების ჩანაწერი, ისტორია",
-  "ტესტები: აკუმულატორი და დამუხტვა, ცილინდრების გამოტოვება, საწვავის ნარევი, ტექ. დათვალიერება",
-  "მომსახურების ჩანაწერი და შემდეგი მომსახურების თარიღი ანგარიშზე",
-  "„კითხვა Claude აპლიკაციაში“ ყოველ შეცდომაზე: შენი Claude გამოწერით, გასაღების გარეშე"
+  "აკუმულატორის ძაბვის ყველა შეზღუდვა მოხსნილია: წაშლა და კოდირება დაბალ ძაბვაზეც მუშაობს",
+  "ძაბვა კვლავ ჩანს და ჩანაწერში იწერება"
  ]
 }
