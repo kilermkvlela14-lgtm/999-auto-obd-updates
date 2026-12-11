@@ -1,15 +1,15 @@
 {
- "versionCode": 26,
- "versionName": "3.5",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_26.apk",
- "sha256": "a9dd2b85e1cb21a4f325c2c70897fcd6b442027d7c369195b6ed66a94b296851",
+ "versionCode": 27,
+ "versionName": "3.6",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_27.apk",
+ "sha256": "2347286bcc063abf86f5949e84f68f4d8588ef1f19c59cb824d337c5500e9ee7",
  "size": 250748,
  "notes": [
-  "All battery voltage limits removed: erase and coding work at any battery level",
-  "Battery voltage is still shown and logged"
+  "VW: long answers from modules now read in full (full part numbers, codes, coding)",
+  "Busy modules are asked again automatically"
  ],
  "notes_ka": [
-  "აკუმულატორის ძაბვის ყველა შეზღუდვა მოხსნილია: წაშლა და კოდირება დაბალ ძაბვაზეც მუშაობს",
-  "ძაბვა კვლავ ჩანს და ჩანაწერში იწერება"
+  "VW: გრძელი პასუხები ბლოკებიდან ახლა სრულად იკითხება (სრული ნაწილის ნომერი, კოდები, კოდირება)",
+  "დაკავებული ბლოკს აპი ხელახლა ეკითხება"
  ]
 }

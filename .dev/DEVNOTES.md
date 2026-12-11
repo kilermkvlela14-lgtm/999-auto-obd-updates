@@ -111,3 +111,14 @@ Read this first when you continue work on this app. It is uploaded with every up
   - VW coding write: no 12.5 V minimum and no 15.2 V maximum (vwCodingGuard keeps engine-off and the fresh-read / read-back checks);
   - connect screen: no "battery low, results may be unreliable" note.
 - Battery voltage is still read, logged and shown; the Service battery test still reports a weak battery as a result.
+
+## 3.6 (versionCode 27) — from the first real VW log (2012 Passat CC, STN1151-based BLE adapter)
+- Long answers from VW modules stopped after the first frame (e.g. part number "3C8" instead of the full number). Cause: 714 answers on 77E,
+  and the adapter's automatic flow control goes to the wrong ID. elm.req now notices a cut-short answer on an 11-bit physical header,
+  sends flow control to that header (ATFCSH/ATFCSD300000/ATFCSM1), asks again, and keeps doing it for that header (elm.fcNeed).
+  setHeader switches it off (ATFCSM0) for other headers. Skipped in Toyota extended mode and when the adapter has no ATFCSH.
+- 7F xx 21 (module busy) is asked once more after 300 ms. NRC numbers in logs are now shown as hex (0x21 was printed as "33").
+- Log app TP2.0 check: no module answered the channel setup on the CC. It now tries 3 ways per address: as before; with ATCRA 2xx and
+  a 1 s timeout; and on STN chips with STPX. The log says which way answered.
+- Car in that log: engine 06J906027FD (KWP/TP2.0, no UDS answer), gearbox 02E300062C; UDS modules found: 17 cluster, 08 climate, 16 steering
+  column, 65 tyre pressure, two door modules, 77 phone. 09/19/03/15/44 did not answer UDS: TP2.0 is needed there.
