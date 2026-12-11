@@ -1,0 +1,89 @@
+# 999 AUTO OBD — developer notes (for Claude in future sessions)
+
+Read this first when you continue work on this app. It is uploaded with every update to
+`.dev/DEVNOTES.md` in the public update repo, so **never put passwords, keys or personal data here**.
+
+## The app
+- Android app `ge.auto999.obd`, owner: 999 AUTO PARTS & SERVICE (Georgia). Developer credit "Developer: O.T".
+- Java `MainActivity` = Bluetooth SPP/BLE + `window.Native` bridge; all logic in WebView `app/assets/index.html`.
+- Build: `build.sh` (aapt2 / javac / d8 build-tools 35 / zipalign / apksigner), no Gradle.
+  Sign ONLY with the original `keystore.jks` (cert SHA-256 36:E1:17:C4:…:E2:A9). A new keystore breaks in-app updates.
+  The owner has the keystore; ask for it in a new session.
+- Updates: `release.sh` → GitHub repo kilermkvlela14-lgtm/999-auto-obd-updates (`update.json` + APK).
+  The app checks `update.json` on start, verifies SHA-256, installs via PackageInstaller.
+- Languages: EN + Georgian. Old strings translate through EN2KA/KA2EN dictionaries; new code uses `LK(en, ka)` inside `.notr`.
+
+## Version history
+- 2.7 no demo in the app · 2.8 short connect screen + fast scan · 2.9 in-app updates (published)
+- 3.0 dark/light theme, "Developer: O.T", erase guard (engine off, battery ≥ 11.8 V), risky-command confirm,
+  allowBackup=false, WebView locked to app files, background AI on Sonnet
+- 3.1 (sent to owner as a file, installed by hand) VW coding (Customize page):
+  - Check this car: reads F187/F189/F191/F197 + coding DID 0600 of 09,17,19,03,08,44,15,01,02 (UDS 22, 11-bit CAN)
+  - Backups per VIN on the phone: first = Original (kept forever) + 5 newest; Share as text/JSON
+  - Simple mode (Carista style): on/off switches. Only bits tied to the exact module part number (first 9 chars).
+    `VW_MAP` (shipped, checked switches) is EMPTY on purpose until a bit is tested on a real car.
+    Owner can add switches: Expert → change bit → it works → name it (stored in LS `vwMyMap`).
+  - Expert mode: byte/bit editor + hex field, Write to car, Restore original, coding history (LS `vwHist`)
+  - Write sequence: guard (rpm ≤ 50, 12.5–15.2 V) → fresh read must equal screen → 10 03 → 2E 0600 <coding>
+    (manual ISO-TP: ATCAF0, FF, wait FC 30, CFs with ATST04 between, ATST32 on last) → read back must equal new.
+  - NRC 0x33/0x35 = security login needed → stop. **No security bypass, no SFD bypass, ever.**
+  - Erase with engine running: warning has an Override button that asks for the owner's shop PIN (ERASE_PIN in index.html;
+    never write the PIN in this public file). Low battery has no override. Coding writes have no override.
+- 3.2 (held, first in-app update test): automatic Simple mode + hybrid-only check:
+  - Simple = Carista style: feature groups → Enable / Disable → Code. No bytes/bits shown. Bits come from VW_DB per
+    module part number + coding length. First entry: 09 BCM25 5C0 937 087 (Jetta 16 / Beetle), 30 bytes, from the VCDS
+    label file 6R0-937-08x-09.clb as seen on two real Jetta logs (5C0 937 087 C and E) on vagcode.info (labels identical).
+    Option fields: b [byte,bit], req (also set on enable), need (equipment bit must be set or option is hidden).
+  - IMPORTANT: on 2011-2013 Jetta logs this BCM talks VW TP2.0 / KWP2000 (gateway "GW-K-CAN TP20", .clb labels),
+    NOT UDS. Only cluster (KOMBI UDS) and airbag are UDS there. The app is UDS-only → BCM will show "not found" until
+    TP2.0 transport is added (next step; ELM327 clones may struggle; STN/OBDLink better).
+  - Top of Customize: Backup card (Original date, changed modules) with "Restore code" (all changed modules back to
+    Original, one confirm) + Share. Backups live in the app storage (WebView localStorage) per VIN; uninstall wipes them.
+  - Expert keeps byte/bit editor and bit naming ("My switches").
+  - Service page: hybrid battery check only shown for hybrids (carHybrid: PID 51 fuel type, AI id fuel, model name).
+  - Chassis feature lists (names only) from Ross-Tech wiki Tweaks pages: Jetta 16/AJ, Golf 5K, Golf 1K/5M, Passat NMS.
+
+## Not verified on real hardware yet
+- Owner's adapter (generic ELM327) and phone; any real VW coding read or write; multi-frame write on clone adapters
+  (ATCAF0 manual frames can be flaky on clones; OBDLink MX+ / vLinker MC+ recommended for coding).
+- First real in-app update test.
+- Test car: 2015 VW Jetta (16/AJ, BCM25 / PQ25 body module); VIN kept out of this public file.
+
+## Rules from the owner
+- Deliver fast, short rounds. Don't rebuild from scratch. Read-only first, then backups, then verified writes.
+- No fake results; label anything simulated. No hard-coded universal coding values.
+- Refused and must stay refused: cracking / reverse-engineering the Carista EVO locked protocol.
+- Don't publish an update until the owner says so.
+
+## Next ideas
+- Map real bits for the Jetta BCM from the owner's backup + tests → fill `VW_MAP`.
+- Adaptation channels (comfort turn signal flashes, needle sweep) — needs per-module data.
+- PDF customer report with shop logo, car history per VIN, auto-saved log.
+
+## 999 AUTO LOG (separate log-collector app) — added 2026-12-10
+- Same source as the main app. `build-log.sh` builds `999_AUTO_LOG.apk`: package `ge.auto999.obdlog`, label "999 AUTO LOG", same keystore. Never published to the update repo; no self-update in it.
+- Page detects it with `Native.flavor()` ending in `obdlog` (web: `?log=1`). `LOG_APP` → `body.logapp` hides the main UI; `#logApp` is drawn by `laRender()`.
+- Flow: Connect OBD → `onConnected` → `logCollect()`: initCar → all supported mode-01 PIDs, readiness, mode 03/07/0A, freeze frame, CALID/ECU name → deep `scanModules(true,false,true,false)` → VW only: `vwCheck()` (read only) + `tp20Probe()` (open TP2.0 channel C0 on 0x200 per address, note reply, close with A8; no service requests) → ATRV.
+- Send log: `Native.shareFile(name, text)` writes cache/share/<name> and shares it via `ShareProvider` (content://<pkg>.share/<name>, read-only). Text = header + steps + summary + raw log from `la.from`. Log cap is 120000 lines in the log app.
+- When the user sends a log: read the SUMMARY first (VW lines give part numbers + coding; TP2.0 lines show which modules need TP2.0 transport).
+- Send log (added 2026-12-10): uploads to the owner's PRIVATE GitHub repo (default kilermkvlela14-lgtm/999-auto-logs) at logs/999log_<VIN>_<YYYYMMDD-HHMMSS>.txt via the Contents API (PUT). Repo and fine-grained token are kept in Java SharedPreferences "gh" (Native.ghSet/ghRepo/ghHasToken/ghUpload → onNative 'ghUp'); the token is never read back into the page. "Share as file instead" keeps the old share sheet. When the user says "log sent": add_repo that repo (read) and read the newest file in logs/.
+- All brands (2026-12-10, at the user's request): logCollect also runs, for every car, `laIdent` (UDS 22 F180–F19F on every module the scan found, 11- and 29-bit; Toyota 750-gateway modules are skipped there), `odoCollect` (mileage from every known module + OBD A6), and the hybrid battery reader when `carHybrid()` (Toyota/Honda readers; other brands say "no reader yet"). VW coding + TP2.0 stay VW-only.
+
+## 999 AUTO ADAPTER (adapter tester) — added 2026-12-10
+- `./build-log.sh test` → `999_AUTO_ADAPTER.apk` (package ge.auto999.obdtest, label "999 AUTO ADAPTER"). Same page; `LA_KIND = 'test'` when Native.flavor() ends with `obdtest` (web: `?adapter=1`).
+- `atCollect()`: link round-trip (ATI ×6), chip (ATI, AT@1, AT@2, STI, STDI; ELM327 "v1.5" is flagged as a clone — ELM Electronics never released 1.5), 32 AT commands ("?" = unsupported; ATD + applyBase afterwards), car (initCar), CAN tests (VIN multi-frame, physical header 7E0, ATCRA, ATCF/ATCM filter, ATCAF0 raw single frame, custom flow control ATFCSH/FCSD/FCSM1 + 0902, 29-bit DB33F1), speed (010C ×12, multi-PID 010C0D05). All read-only. `atCaps()` turns the results into "what it can do in 999 AUTO OBD".
+- Report uploads to the same private GitHub repo (logs/999adapter_<device>_<date>.txt). The GitHub token is per app (SharedPreferences), so each companion app asks for it once.
+- Simulator now honours ATCRA and ATCF/ATCM (11-bit, spaced lines) and answers raw single OBD frames with ATCAF0.
+- Settings (p-conn) ends with a centered footer "Created by: Omar Tetradze" (#aboutCard), added at the owner's request 2026-12-10. The start screen still shows "Developer: O.T".
+
+## 3.3 (versionCode 24) — customer report, car history, safer erase
+- Settings → Shop details (LS 'shop': name, phone, address); default name "999 AUTO PARTS & SERVICE".
+- Car history: every Diagnostic scan saves a visit (LS 'visits', max 400) keyed by VIN, or by the car name when the car sends no VIN.
+  A visit = first scan's codes per module (mods), erase result (erased.left = codes that came back right away), a later re-scan (after),
+  mileage (PID A6 if the car supports it, or typed in the report sheet), plate, customer, notes. A new connection starts a new visit.
+  "Came back": codes in this visit that were erased at the previous visit of the same car. Car tab → Car history → car → visits.
+- Customer report: Diagnostic page "Customer report (PDF)" or a visit's "Customer report". Sheet: mileage, plate, customer, notes, language EN/GEO.
+  Drawn on canvas (A4, 1240×1754) with the phone's fonts, then packed as JPEG pages into a small PDF (pdfFromCanvases, no library).
+  Android: Native.shareBin(name, base64, mime, view) saves to cache/share and opens the share sheet (Send PDF) or a viewer (Open / Print).
+  ShareProvider.getType now answers by extension (.pdf → application/pdf).
+- Erase guard: battery limit raised from 11.8 V to 12.0 V.

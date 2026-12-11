@@ -1,12 +1,19 @@
 {
- "versionCode": 20,
- "versionName": "2.9",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_20.apk",
- "sha256": "fc799574d6af01657f0e626b3af377fb7d14a95288fb5acf06285bd5fc43a183",
- "size": 185212,
+ "versionCode": 24,
+ "versionName": "3.3",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_24.apk",
+ "sha256": "f6f1064980274ac3e9a13bca80e462d677aad33d9a9bf4d0db1a85e7a60ec62f",
+ "size": 238460,
  "notes": [
-  "In-app updates: new versions arrive inside the app",
-  "Faster connect screen with 4 clear steps",
-  "Deep scan button on the Diagnostic page"
+  "Customer report as PDF: your shop name, the car and every code",
+  "Car history: every scan is saved per car, with codes that came back",
+  "Shop details in Settings",
+  "Erasing codes now needs at least 12.0 V on the battery"
+ ],
+ "notes_ka": [
+  "კლიენტის ანგარიში PDF-ად: სერვისის სახელი, მანქანა, ყველა შეცდომა",
+  "მანქანების ისტორია: ყოველი შემოწმება ინახება, ჩანს დაბრუნებული შეცდომები",
+  "სერვისის მონაცემები პარამეტრებში",
+  "შეცდომების წაშლა მხოლოდ 12.0 V-ზე მეტ ძაბვაზე"
  ]
 }
