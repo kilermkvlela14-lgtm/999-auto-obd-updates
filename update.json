@@ -1,13 +1,13 @@
 {
- "versionCode": 32,
- "versionName": "4.1",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_32.apk",
- "sha256": "f3302b018f552a6dd72d0bb4266d9db2df9803839bf56025b5c72e6273b9ef06",
+ "versionCode": 33,
+ "versionName": "4.2",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_33.apk",
+ "sha256": "a0cdf1d3d2db2260c5d6edadbba72f1f70f26f2945fe865ab20c4d21c58f6f23",
  "size": 267132,
  "notes": [
-  "Connect screen: a white car now drifts around the ring, leaving tyre marks"
+  "Drifting car on the Connect screen slowed down"
  ],
  "notes_ka": [
-  "დაკავშირების ეკრანზე: თეთრი მანქანა დრიფტავს წრეზე, საბურავის კვალით"
+  "მანქანის დრიფტი შენელდა"
  ]
 }

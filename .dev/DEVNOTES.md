@@ -162,3 +162,6 @@ Read this first when you continue work on this app. It is uploaded with every up
 - Drift pose: nose angled into the circle (rotate 22-28deg, keyframe `cardrift`; `drift` is the #bgfx dot-grid keyframe, don't reuse the name).
 - Trail = two tyre marks from the rear wheels (conic fade masked to two thin rings, r~121 and ~144px), not a glowing line.
 - The car is a real top-down photo supplied by the owner, cut out and repainted white (embedded as a small WebP, ~9 KB). Only on the main app's Connect hero (#hDisc); LOG/ADAPTER keep the old arc.
+
+## 4.2 (versionCode 33)
+- Car drift slowed (owner: too fast): one lap 2.6s -> 5s (car and tyre marks share the same duration), drift wobble 1.6s -> 2.2s.
