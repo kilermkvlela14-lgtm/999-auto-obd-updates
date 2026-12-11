@@ -1,17 +1,15 @@
 {
- "versionCode": 28,
- "versionName": "3.7",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_28.apk",
- "sha256": "4a6438c93426b8c6dc4b0527070ec0272ae2fb0dd68260e9b000bbe23d0b6cdf",
+ "versionCode": 29,
+ "versionName": "3.8",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_29.apk",
+ "sha256": "bf831bf95d8ce7020a358a25dc492c57ff9f1b36da11af2c99f9356eb88b5e2f",
  "size": 254844,
  "notes": [
-  "Live misfire view: Service → Checks → Misfire → Live",
-  "VW module names: 65 Tyre pressure, 42/52 Doors, 77 Telephone",
-  "Older VWs (2006–2014): clearer message when 09 Central electrics does not answer"
+  "Home screen is now one fixed window — no more up/down scrolling",
+  "Adapter check: VW TP2.0 now shows 'not tested' instead of a false YES"
  ],
  "notes_ka": [
-  "ცილინდრების გამოტოვება ლაივში: სერვისი → შემოწმებები → გამოტოვება → ლაივი",
-  "VW ბლოკების სწორი სახელები (65 საბურავის წნევა, 42/52 კარები, 77 ტელეფონი)",
-  "ძველ VW-ებზე (2006–2014) 09 ბლოკის შეტყობინება ახლა TP2.0-ს ახსენებს"
+  "მთავარი გვერდი ახლა ერთ ეკრანზეა — ზევით-ქვევით აღარ ასქროლებს",
+  "ადაპტერების შემოწმებაში TP2.0 ახლა \"არ არის ტესტირებული\" და არა ყალბი \"YES\""
  ]
 }

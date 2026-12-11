@@ -133,3 +133,13 @@ Read this first when you continue work on this app. It is uploaded with every up
   65 = 3AA907273B, doors 3C8959701/702, 77 = 7P6035730C). TP2.0: no reply to any of the 3 ways; the adapter answers "?" to STPX,
   so its STN command set is closed (Carista EVO firmware). VAG_MOD names added for 70B/74A/74B/76B (seen in F197). The "09 did not
   answer" text now says TP2.0 on 2006–2014 VWs instead of only "unlock the doors".
+
+## 3.8 (versionCode 29)
+- Connected home is now ONE FIXED WINDOW with no scrolling (user asked; called the up/down scroll unprofessional). body.home.hconn
+  (toggled in setPhase when phase==='connected') makes main a 100dvh flex column (overflow hidden, padding 6/14/84); #p-home and #hConn
+  become flex columns; the car card is smaller (svg max 108px), the "What do you want to do?" heading is hidden, the 4 action rows are
+  centred (rows flex:1), Disconnect is pinned at the bottom and the version line sits under it. Tested 360x640 / 375x667 / 360x760 / 412x915:
+  bodyScroll 0, all rows and Disconnect above the tab bar.
+- #hConn display switched from 'block' to 'flex' in setPhase so the inline style doesn't override the flex layout.
+- Removed a stray always-visible DTC counter (#cntDtc) from the home screen (body.home #cntDtc{display:none}); the real badge is #cntMod on the Diagnostic row.
+- Also fixes the adapter app's "VW TP2.0: YES" → "not tested / possible" (from the Carista EVO report, which showed a false YES).
