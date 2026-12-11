@@ -156,3 +156,9 @@ Read this first when you continue work on this app. It is uploaded with every up
 - Home footer trimmed to just "Version X" (user request); the OBDb CC BY-SA 4.0 attribution moved to Settings → About (license still credited in-app).
   maps Diagnostic→დიაგნოსტიკა. Only the home .appname (line ~742) changed; the inner-page header still reads "999 AUTO OBD" and the Android
   launcher label is unchanged.
+
+## 4.1 (versionCode 32)
+- Connect screen: the rotating arc is replaced by a white car drifting around the ring (glowing trail + tyre smoke).
+- Drift pose: nose angled into the circle (rotate 22-28deg, keyframe `cardrift`; `drift` is the #bgfx dot-grid keyframe, don't reuse the name).
+- Trail = two tyre marks from the rear wheels (conic fade masked to two thin rings, r~121 and ~144px), not a glowing line.
+- The car is a real top-down photo supplied by the owner, cut out and repainted white (embedded as a small WebP, ~9 KB). Only on the main app's Connect hero (#hDisc); LOG/ADAPTER keep the old arc.
