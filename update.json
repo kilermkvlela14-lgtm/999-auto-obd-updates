@@ -1,19 +1,19 @@
 {
- "versionCode": 24,
- "versionName": "3.3",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_24.apk",
- "sha256": "f6f1064980274ac3e9a13bca80e462d677aad33d9a9bf4d0db1a85e7a60ec62f",
- "size": 238460,
+ "versionCode": 25,
+ "versionName": "3.4",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_25.apk",
+ "sha256": "9fcb385906af9930d1282c15f10cf22027ef4d653b561a6b08577680b6a29172",
+ "size": 250748,
  "notes": [
-  "Customer report as PDF: your shop name, the car and every code",
-  "Car history: every scan is saved per car, with codes that came back",
-  "Shop details in Settings",
-  "Erasing codes now needs at least 12.0 V on the battery"
+  "Service page: customer report, service record, car history in one place",
+  "New checks: battery & charging, misfire per cylinder, fuel mixture, inspection readiness",
+  "Service record with next service due, printed on the report",
+  "Ask in the Claude app button on every code: uses your Claude plan, no key needed"
  ],
  "notes_ka": [
-  "კლიენტის ანგარიში PDF-ად: სერვისის სახელი, მანქანა, ყველა შეცდომა",
-  "მანქანების ისტორია: ყოველი შემოწმება ინახება, ჩანს დაბრუნებული შეცდომები",
-  "სერვისის მონაცემები პარამეტრებში",
-  "შეცდომების წაშლა მხოლოდ 12.0 V-ზე მეტ ძაბვაზე"
+  "სერვისის გვერდი: ანგარიში, მომსახურების ჩანაწერი, ისტორია",
+  "ტესტები: აკუმულატორი და დამუხტვა, ცილინდრების გამოტოვება, საწვავის ნარევი, ტექ. დათვალიერება",
+  "მომსახურების ჩანაწერი და შემდეგი მომსახურების თარიღი ანგარიშზე",
+  "„კითხვა Claude აპლიკაციაში“ ყოველ შეცდომაზე: შენი Claude გამოწერით, გასაღების გარეშე"
  ]
 }

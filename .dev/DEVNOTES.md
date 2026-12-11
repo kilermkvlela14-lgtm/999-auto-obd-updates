@@ -87,3 +87,20 @@ Read this first when you continue work on this app. It is uploaded with every up
   Android: Native.shareBin(name, base64, mime, view) saves to cache/share and opens the share sheet (Send PDF) or a viewer (Open / Print).
   ShareProvider.getType now answers by extension (.pdf → application/pdf).
 - Erase guard: battery limit raised from 11.8 V to 12.0 V.
+
+## 3.4 (versionCode 25) — Service page: shop tools, read-only checks, service record
+- Service page = brand card, Shop (customer report, service record, car history, shop details), Checks, Reset & adaptation (honest "Not yet" list), Clear all codes.
+- visitCur(): the visit of this connection, created on first use, so checks and service records work without a full scan. checkSave(name, data) stores results in visit.checks.
+- Checks (read only, results go on the PDF and in car history; texts from chkText(name, data, lang) in EN/GEO):
+  - bt Battery & charging: ATRV at rest (refuses if rpm > 50), min while cranking (polls ATRV, needs a dip > 0.6 V), idle charging, charging with load. Hybrids: rest + READY (DC-DC).
+    Limits: rest 12.6/12.4/12.2, crank 10.0/9.6, charge 13.8–14.9 (13.2 low), load 13.2.
+  - mf Misfire: OBD mode 06 (CAN only). 06A0 bitmap → MIDs A2–AD = cylinders 1–12; TID 0C = this/last drive count, 0B = average. A cylinder is flagged at ≥5 and ≥3×(median+1).
+  - ft Fuel mixture: PIDs 06–09 averaged 15 s at idle, then 15 s at ~2500 rpm. Total trim per bank: ±10% OK, ±20% attention, beyond = problem. Lean at idle only → air leak.
+  - rd Inspection readiness: PID 01 monitors, MIL, distance since clear (31).
+- Service record: SR_ITEMS checklist, oil, other work, next service in km / months (next km = mileage + interval). srText() for screen and PDF.
+- Reset & adaptation functions are NOT implemented on purpose (they write to the car and differ per make). Add them one by one, only from verified per-car data.
+- Simulator: 7E8 answers mode 06 (4 cylinders, cylinder 3 misfires).
+- 3.4 also: "Ask in the Claude app" in the AI Mechanic sheet (big card when no API key, small button otherwise). Native.askClaude(text) sends
+  ACTION_SEND text to package com.anthropic.claude (falls back to the share sheet, emits 'claudeMissing'). The text is a mechanic question
+  plus aiContext() (car, VIN, module, code, status, freeze frame, other codes). Uses the owner's own Claude plan, so no API key is needed.
+  A Claude Pro subscription cannot be used by the app itself: only an API key can, so no login or session reuse.
