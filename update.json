@@ -1,15 +1,15 @@
 {
- "versionCode": 29,
- "versionName": "3.8",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_29.apk",
- "sha256": "bf831bf95d8ce7020a358a25dc492c57ff9f1b36da11af2c99f9356eb88b5e2f",
+ "versionCode": 30,
+ "versionName": "3.9",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_30.apk",
+ "sha256": "823883aab0142067ea6c9b741dd3006f62bf60fdda275b4d2888d31f0dcbbdc5",
  "size": 254844,
  "notes": [
-  "Home screen is now one fixed window — no more up/down scrolling",
-  "Adapter check: VW TP2.0 now shows 'not tested' instead of a false YES"
+  "Whole home page is one fixed window — no more up/down scrolling",
+  "Georgian: the Connect word now fits fully inside the circle"
  ],
  "notes_ka": [
-  "მთავარი გვერდი ახლა ერთ ეკრანზეა — ზევით-ქვევით აღარ ასქროლებს",
-  "ადაპტერების შემოწმებაში TP2.0 ახლა \"არ არის ტესტირებული\" და არა ყალბი \"YES\""
+  "მთავარი გვერდი სრულად ერთ ეკრანზეა — აღარ ასქროლებს ზევით-ქვევით",
+  "ქართულად \"დაკავშირება\" ახლა მთლიანად ჩანს წრეში"
  ]
 }

@@ -143,3 +143,10 @@ Read this first when you continue work on this app. It is uploaded with every up
 - #hConn display switched from 'block' to 'flex' in setPhase so the inline style doesn't override the flex layout.
 - Removed a stray always-visible DTC counter (#cntDtc) from the home screen (body.home #cntDtc{display:none}); the real badge is #cntMod on the Diagnostic row.
 - Also fixes the adapter app's "VW TP2.0: YES" → "not tested / possible" (from the Carista EVO report, which showed a false YES).
+
+## 3.9 (versionCode 30)
+- Extended the one-window fix to the WHOLE home page (user's video showed the Connect/disconnected screen still scrolling). body.home main is now the
+  100dvh flex column for every phase; body.home .hcenter overrides its min-height:calc(100vh-60px) and fills with flex:1 (centred); padding-bottom
+  is 84px only when the tab bar shows (body.home.tabs), 12px otherwise (connecting state). Connect, Connecting and connected home all have no scroll.
+  Tested idle + connecting at 360x640 / 375x667 / 412x915: scroll 0.
+- Georgian Connect button (დაკავშირება) was wider than the circle; html[lang="ka"] .bigcircle now uses 20px, no letter-spacing, so it fits.
