@@ -122,3 +122,14 @@ Read this first when you continue work on this app. It is uploaded with every up
   a 1 s timeout; and on STN chips with STPX. The log says which way answered.
 - Car in that log: engine 06J906027FD (KWP/TP2.0, no UDS answer), gearbox 02E300062C; UDS modules found: 17 cluster, 08 climate, 16 steering
   column, 65 tyre pressure, two door modules, 77 phone. 09/19/03/15/44 did not answer UDS: TP2.0 is needed there.
+
+## 3.7 (versionCode 28)
+- Live misfire view (Service → Checks → Misfire → Live): re-reads the OBD mode 06 misfire counters (MIDs A2–AD, TID 0C) every ~2.5 s
+  while the sheet is open, plus rpm. Big number = misfires added since Live started; small = the engine's count for this drive.
+  A counter that drops (engine started a new drive cycle) is carried over, not lost. Flags a cylinder that adds 3+ and 3× the median.
+  Stops on Stop, closing the sheet, another check, disconnect. Read-only. Saves the last reading as the misfire check result.
+- mfRead()/mfBars() shared by the snapshot and the live view. Simulator: cylinder 3 keeps adding misfires (16-bit counter encoded properly).
+- From the second CC log (LOG 3.6): the flow-control fix works (full part numbers: 17 = 3C8920970Q, 08 = 7N0907426L, 16 = 3C5953501BG,
+  65 = 3AA907273B, doors 3C8959701/702, 77 = 7P6035730C). TP2.0: no reply to any of the 3 ways; the adapter answers "?" to STPX,
+  so its STN command set is closed (Carista EVO firmware). VAG_MOD names added for 70B/74A/74B/76B (seen in F197). The "09 did not
+  answer" text now says TP2.0 on 2006–2014 VWs instead of only "unlock the doors".

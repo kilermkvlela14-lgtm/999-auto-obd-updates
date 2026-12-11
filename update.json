@@ -1,15 +1,17 @@
 {
- "versionCode": 27,
- "versionName": "3.6",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_27.apk",
- "sha256": "2347286bcc063abf86f5949e84f68f4d8588ef1f19c59cb824d337c5500e9ee7",
- "size": 250748,
+ "versionCode": 28,
+ "versionName": "3.7",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_28.apk",
+ "sha256": "4a6438c93426b8c6dc4b0527070ec0272ae2fb0dd68260e9b000bbe23d0b6cdf",
+ "size": 254844,
  "notes": [
-  "VW: long answers from modules now read in full (full part numbers, codes, coding)",
-  "Busy modules are asked again automatically"
+  "Live misfire view: Service → Checks → Misfire → Live",
+  "VW module names: 65 Tyre pressure, 42/52 Doors, 77 Telephone",
+  "Older VWs (2006–2014): clearer message when 09 Central electrics does not answer"
  ],
  "notes_ka": [
-  "VW: გრძელი პასუხები ბლოკებიდან ახლა სრულად იკითხება (სრული ნაწილის ნომერი, კოდები, კოდირება)",
-  "დაკავებული ბლოკს აპი ხელახლა ეკითხება"
+  "ცილინდრების გამოტოვება ლაივში: სერვისი → შემოწმებები → გამოტოვება → ლაივი",
+  "VW ბლოკების სწორი სახელები (65 საბურავის წნევა, 42/52 კარები, 77 ტელეფონი)",
+  "ძველ VW-ებზე (2006–2014) 09 ბლოკის შეტყობინება ახლა TP2.0-ს ახსენებს"
  ]
 }
