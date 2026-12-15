@@ -1,13 +1,19 @@
 {
- "versionCode": 33,
- "versionName": "4.2",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_33.apk",
- "sha256": "a0cdf1d3d2db2260c5d6edadbba72f1f70f26f2945fe865ab20c4d21c58f6f23",
- "size": 267132,
+ "versionCode": 34,
+ "versionName": "4.3",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_34.apk",
+ "sha256": "085600df4fab023ef5c1ea56242e4931891fe538c969514895fce9c82fbd0341",
+ "size": 1930369,
  "notes": [
-  "Drifting car on the Connect screen slowed down"
+  "3D Car X-Ray: rotate the car, faults shown at their place",
+  "Live ABS wheel speeds (Service → Checks)",
+  "Live hybrid battery + big battery graph",
+  "Erase and coding now work with the engine running"
  ],
  "notes_ka": [
-  "მანქანის დრიფტი შენელდა"
+  "3D მანქანის რენტგენი: დაატრიალე მანქანა, ხარვეზები ჩანს თავის ადგილზე",
+  "ABS ბორბლის სიჩქარეები ცოცხლად (Service → Checks)",
+  "ჰიბრიდული ბატარეა ცოცხლად + დიდი გრაფიკი",
+  "წაშლა და კოდირება ჩართულ ძრავზეც მუშაობს"
  ]
 }

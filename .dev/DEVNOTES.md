@@ -165,3 +165,64 @@ Read this first when you continue work on this app. It is uploaded with every up
 
 ## 4.2 (versionCode 33)
 - Car drift slowed (owner: too fast): one lap 2.6s -> 5s (car and tyre marks share the same duration), drift wobble 1.6s -> 2.2s.
+
+## 4.3 (versionCode 34)
+- Service page: an icon badge (SVI icons, svIco()) before every row: brand functions (4th field in SV_BRAND), Shop, Checks, Reset & adaptation; checks tint green/yellow/red by result; bin icon on Clear all codes; .svb rows now have a light-theme style.
+
+## 4.3 (continued): live hybrid battery
+- Battery page (#p-batt): `#hbBtns` holds Live / Stop live and Read again. `showBattery()` reads once, then starts `hvLiveStart()` on its own.
+- `hvL` state: `on`, `run` (token: a new start or a new read stops the old loop), `t0`, `reads`, `miss`, `dip` (per cell: furthest below the read's average, with the current at that moment), `cur` / `pv` / `cv` (session min/max), `soc0`.
+- The loop runs while the battery page is open, connected, and on the same connection epoch. About 1.5 s per cycle. After 4 reads in a row with no answer, it stops. At the end it calls `obdBus()`.
+- `toyotaBattery(fixG)` re-reads only the generation that answered first (`res.g`). The PID 5B SOC fallback is read live only if the first read needed it (`res.socPid`).
+- `hvPaint()` builds `hvHtml(res, {live, lo, hi, box})` and keeps the old `.hvbars` / `.hvir` nodes, so heights and widths animate with a CSS transition. `.hvb.live *{animation:none}`. The bar scale is fixed to the session's min/max, so it doesn't jump.
+- `hvBox()`: the session panel (current range, pack voltage range, SOC change, the cell furthest below the average). It gives a verdict only after 3+ reads and when the current swing is at least 8 A (cells) or 6 A (blocks).
+- When the live current is ≥15 A, the verdict box adds a note that spread under load is always bigger.
+- In `hvHtml`, the local Georgian word variable is `LKw`, so `LK()` stays the bilingual helper.
+- SIM: `load()` = sin²(t/3) half the time. Honda: all cells −42 mV·L; A41 −30 mV at rest and −125 mV·L more; current −5…+57 A. Toyota: blocks −0.32·L; block 8 −0.5·L more; current +52·L.
+
+## 4.3 (continued): battery graph page
+- Tapping the bars (or "Tap the graph to open it bigger") on the battery page opens `#p-hvg`: `hvGraph()`. Back (button or Android back) returns to the battery page.
+- The chart has a fixed voltage scale on the left (`#hvgY`, 5 ticks, the session range from `hvgRange`), horizontal grid lines, and the cell or block number under every bar.
+- Tap zoom: `hvG.z` goes 0 → 1 → 2 → 3, and the 4th tap goes back to 0. Factors from `HVG_Z(n)`: [1, 2.4, 4, 6.5] for more than 30 cells, [1, 1.8, 2.8, 4.2] otherwise. The tapped bar stays under the finger (scrollLeft).
+- Numbers turn vertical below a 15 px pitch. At normal size with 72 cells, only every Nth number fits; from zoom 1 every number shows. Voltage values sit above the bars from a 13.5 px pitch.
+- Live keeps running on the graph page: `hvPaint` → `hvgUpdate`, heights glide. `--h` is unitless here (it is used in calc).
+
+## 4.3 (continued): Car X-Ray
+- Diagnostic page → "Car X-Ray" button → `#p-xray` (`openXray()`). It shows only real scan results from `modules`. With no modules yet and a connection, it starts `diagnoseAll()`.
+- `xrKind(m)` sorts modules: Honda by `HONDA_ICON`, others by name rules (door, seat, tyre, park, light, boot, roof, media, battery, hybrid control, airbag, brakes, steering, gearbox, engine, dashboard, display, radar, camera, gateway, keys, climate, body). `XR_SLOT` holds the typical positions (% of the car box, nose up). Same-kind modules fill the next slot; extras use the `other` pool. Positions are typical, not measured per car.
+- Hooks: `renderModules()` and `setProg()` call `xrRender()`; `state.xrProg` holds the scan %.
+- During a scan `#xrTilt.scan` tilts the car 32° (hologram look), the beam follows the progress, and the wire to the module being read animates (dash flow). When the scan ends, the car lays flat with a final light sweep (`.fin`) and a haptic. The phone's tilt (deviceorientation) or the mouse adds small parallax.
+- Faults: dots pulse red, with labels in left/right columns and leader lines (SVG in the plane). Tapping a dot or label → `xrFocus(i)`: zooms the plane ×2.1 onto the dot and opens a bottom sheet with codes, `aiOpen` per code and Erase (`modClear`). Back / Android back → `xrUnfocus()`, then back to the Diagnostic list.
+- Hybrid (`carHybrid()`): HV pack grid. If the battery was read (`lastHv`), cells are coloured by real voltage (weak = red, pulsing). Tapping the pack opens the battery page. Other cars: a 12 V battery box in the engine bay with `car.volt` (no colour judgement; the user wants no voltage limits). Tapping it runs `svBattTest()`.
+- The car image is the user's white car photo cut-out, rotated nose up (360x826 webp, base64).
+
+## 4.3 (continued): 3D Car X-Ray
+- The X-Ray page now uses a real 3D car (WebGL, three.js 0.170) when WebGL works; otherwise the 2D drawing stays.
+- Files in `app/assets/x3d/`, loaded lazily by `x3init()` the first time the page opens:
+  - `x3dlib.js`: three.js + GLTFLoader + OrbitControls + bloom, bundled as an IIFE with esbuild (file:// can't load ES modules). Exposes `window.X3D` with `xMat()` (fresnel X-ray shader: rim glow, scanlines, scan band on z).
+  - `carglb.js`: `window.CAR_GLB` = base64 GLB (file:// can't fetch()). Model: "Car Concept" by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, CC BY 4.0, Khronos glTF Sample Assets, based on a public-domain model by Unity Fan. Textures and the License/Emblem (logo) meshes removed, simplified. Credited in Settings → About; keep the credit.
+  - `xview.js`: `window.XView` (mount / set(items, scan, opt) / focus / unfocus / view / start / stop / resize / onTap / onChipTap).
+  - `x3d.css`: dots, labels, lines, battery chip.
+- Model axes: +Z front, +X the car's LEFT, +Y up. It is a concept car (central steering wheel), not the customer's car. Module positions are typical places for that kind of module (anchor table `A` in xview.js), not measured per car.
+- A fault whose text names a wheel ("left front …") is pinned to that wheel (`x3wheel()`).
+- Hybrid: HV pack under the rear seat with the cell colours from the last battery read; chip opens the battery page. Others: 12 V box in the engine bay with the measured voltage (no colour judgement); chip runs the 12 V test.
+- Rendering stops when the page is left (`showPage`) or the app is hidden.
+- Source of the bundle and the GLB optimiser lived in the session scratchpad (m3d/src/x3d.js, m3d/opt.mjs).
+
+## 4.3 (continued): 3D X-ray smoothness fix + live ABS wheel speeds
+- The user said the 3D X-ray was buggy while moving it: the screen flickered and the labels jumped around. Fixes in x3d/:
+  - The post-processing target now has 4x MSAA (`WebGLRenderTarget` with `samples`); before, edges had no antialiasing at all behind the bloom pass and shimmered. Half-float only when the GPU can render to it, else 8-bit. Pixel ratio capped at 1.5.
+  - World-space scanlines removed from the shader (moiré while turning). No backdrop-filter or SVG drop-shadow on moving overlay elements (a second wide line gives the glow).
+  - Labels: fixed rows above the car (row = place in the list), slide sideways only, smoothed, pushed apart within a row and never swapping. Measured while dragging: about 1 px per frame on average against about 17 before; the biggest jump fell from 246 px to 20.
+  - The overlay is keyed by module id (no innerHTML rebuild on each update). The HV pack is rebuilt only when cells change, and old geometry is disposed.
+  - The camera view offset leaves room for the label rows.
+- Live wheel speeds: page `#p-whl` (`openWheels(from)`); Service → Checks → "ABS wheel speeds (live)", and a button in the X-ray sheet for brake modules. `WH_DEF` comes from OBDb (CC BY-SA 4.0):
+  - Toyota: 7D2 22 1075 (2016+), 7B0 21 03, 7B1 22 1003.
+  - VW: 713 22 1800–1803 (MQB), 70F 22 2B1B–2B1E (PQ).
+  - Dacia/Renault Duster: 748 22 3006 (wheel rpm ×10).
+  The app probes the definitions in order and uses the first that answers. A refresh takes about 0.35 s plus the bus time.
+  Each wheel is compared with the median of the four, only above 5 km/h: matches / ± difference / "0 while the others turn".
+- Honda has no public wheel-speed data, so the page says so honestly; Suzuki 2000 ABS isn't on OBD. "Try every known request" probes all definitions.
+- Demo: Toyota FL drops to 0 for ~2.5 s every 9 s (matches its C0035); VW all fine.
+- Real-car status: not tested on a real car yet. The user's 2012 CC ABS (03) gave no UDS answer in the log (TP2.0), so it probably can't be read with this adapter.
+- 4.3: at the owner's request, NO engine-running restriction on erasing codes or VW coding writes. The erase PIN override was removed with it. The engine speed and voltage are only logged. Coding writes keep the backup, the fresh read equal to the screen, the read-back check and Restore. If a module itself refuses (NRC 0x22), the app says so; some modules only accept writes with the engine off. Don't add the engine restriction back.
