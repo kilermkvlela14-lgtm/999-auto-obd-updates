@@ -1,17 +1,15 @@
 {
- "versionCode": 38,
- "versionName": "4.7",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_38.apk",
- "sha256": "836abfc416a4db8aa900b6e6926d9ecc73ff9d4cb8995109e95cd26a95bb73c7",
+ "versionCode": 39,
+ "versionName": "4.8",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_39.apk",
+ "sha256": "16f051b006df46e2f3f4e5856bfb0fd3de24d6be90daab490d31b48541afe656",
  "size": 1987713,
  "notes": [
-  "Leaf: big pack voltage on top + energy in kWh now",
-  "Leaf: battery top view, every module where it sits (rear, front left, front right)",
-  "Leaf: cleaner screen, short findings"
+  "Leaf: big mV on top = highest minus lowest cell, stays on top while scrolling",
+  "Leaf: 40 kWh pack view matches a real pack (12 rear, 2 stacks of 3 per side)"
  ],
  "notes_ka": [
-  "Leaf: ბატარეის ძაბვა დიდად ზემოთ + ენერგია kWh-ში ახლა",
-  "Leaf: ბატარეის ზედხედი — ყველა მოდული თავის ადგილზე (უკანა, წინა მარცხენა, წინა მარჯვენა)",
-  "Leaf: სუფთა ეკრანი, მოკლე დასკვნები"
+  "Leaf: დიდი mV ზემოთ — მაღალი და დაბალი უჯრედის სხვაობა, გადახვევისას ზემოთ რჩება",
+  "Leaf: 40 kWh ბატარეის ხედი რეალური ფოტოს მიხედვით (უკან 12, თითო მხარეს 2 სტეკი 3-3)"
  ]
 }
