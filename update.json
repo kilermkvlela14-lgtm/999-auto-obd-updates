@@ -1,17 +1,17 @@
 {
- "versionCode": 37,
- "versionName": "4.6",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_37.apk",
- "sha256": "f196089e86e106da929e9527683de2e196c22d82efefae9f2421a69b9176219c",
- "size": 1983617,
+ "versionCode": 38,
+ "versionName": "4.7",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_38.apk",
+ "sha256": "836abfc416a4db8aa900b6e6926d9ecc73ff9d4cb8995109e95cd26a95bb73c7",
+ "size": 1987713,
  "notes": [
-  "Leaf: live voltage in every cell square + module map",
-  "Leaf: pack imbalance, replaced-battery detection, charge % jump test",
-  "Nissan: ABS wheel speeds, BCM/HVAC/airbag names, fixed code reading"
+  "Leaf: big pack voltage on top + energy in kWh now",
+  "Leaf: battery top view, every module where it sits (rear, front left, front right)",
+  "Leaf: cleaner screen, short findings"
  ],
  "notes_ka": [
-  "Leaf: ძაბვა თითო უჯრედზე ცოცხლად + მოდულების რუკა",
-  "Leaf: ბატარეის დისბალანსი, შეცვლილი ბატარეის ამოცნობა, % ხტომის ტესტი",
-  "Nissan: ABS ბორბლის სიჩქარეები, BCM/HVAC/airbag სახელები, შეცდომების კითხვის გასწორება"
+  "Leaf: ბატარეის ძაბვა დიდად ზემოთ + ენერგია kWh-ში ახლა",
+  "Leaf: ბატარეის ზედხედი — ყველა მოდული თავის ადგილზე (უკანა, წინა მარცხენა, წინა მარჯვენა)",
+  "Leaf: სუფთა ეკრანი, მოკლე დასკვნები"
  ]
 }
