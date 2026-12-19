@@ -272,3 +272,19 @@ Includes everything from 4.4 (BMW + ENET, never published on its own).
 - Misfire / fuel-trim checks hidden for the Leaf.
 - 999 AUTO LOG: the "hv" step reads the Leaf battery (full read + 6 quick re-reads with current) and writes every raw answer to the log.
 - Demo (browser only): "999 DEMO · Nissan Leaf" (2015 SV, 24 kWh, invented, VIN 1N4AZ0CP2FC000999): cell 23 low at rest, cell 57 high resistance under load, cell 71 high and balancing.
+
+## 4.6 (versionCode 37) — Leaf cell map shows volts
+- Each square of the Leaf cell map now shows: cell number, its voltage in V (3 decimals) and mV against the middle cell.
+- During the live load test the voltages update in place on every read (a short blue flash when a value changes); the header says "LIVE". The min/middle/avg/max/σ line also updates live (lfStHtml, #lfSt).
+- Header text: lfMapHd() (also refreshed from hvHead so it drops "LIVE" when the test stops).
+- (still 4.6) From the first real Leaf log (2017 car, OBDLink LX):
+  - LBC answered group 01 with 51 bytes (ZE1 type) in a 2017 car → o.swap (VIN year ≤ 2017 + ZE1 LBC): "battery replaced/upgraded" line; pack size from Ah (92 Ah → 40 kWh), SOH 79.8 % from group 61 matched Ah/115. Cell sum = pack V exactly, so group 02 decode is right.
+  - Hx on ZE1-type LBC is info only (not in the verdict).
+  - Group 06 can be a held list (55 55 55…, 47 cells): >24 flagged → o.shuntHold, no dots, info line.
+  - Module averages (A.mods, module map #lfMods). Module gap ≥60 mV → pack imbalance line (≥150 bad); then cells are judged against the other cells of their module (ZE1) or ±4 neighbours, and "high" is not flagged.
+  - VCM 22 1248 answered FFFF on that car → current from LBC group 01 (s32/1024, scale unconfirmed; o.curSrc 'lbc').
+  - Live test also reads 2101 every cycle: "Charge % / range jumping" check (leafJump): LBC SOC at rest vs under load (≥30 A), lowest cell sag. Report includes module averages and the live series.
+  - Nissan modules: 10 01 / 10 03 refused (NRC 12). elm.fcAll: flow control always to the module header (answers on request+0x20; HVAC 744 code list was cut short). Retry after a cut-short answer waits 1.1 s. 10 C0 used as the Nissan session for code read retry and erase. A cut-short 59 answer is "answer cut short", never "no codes".
+  - LEAF_MOD names: 744 HVAC, 745 BCM (OVMS), 752 airbag (likely), 742 EPS (likely).
+  - Wheel speeds for Nissan: ABS 740 10 C0 then 22 1102–1105 (OBDb, 1 byte km/h), fallback without session. Not confirmed on the car yet.
+  - 999 AUTO LOG: samples include LBC SOC; module summary says NOT READABLE instead of "none".
