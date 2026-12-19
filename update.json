@@ -1,19 +1,17 @@
 {
- "versionCode": 34,
- "versionName": "4.3",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_34.apk",
- "sha256": "085600df4fab023ef5c1ea56242e4931891fe538c969514895fce9c82fbd0341",
- "size": 1930369,
+ "versionCode": 36,
+ "versionName": "4.5",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_36.apk",
+ "sha256": "0ee25f8593854cc82c8c828454a95564b5828f555dcf144f19077fe72214bae9",
+ "size": 1975425,
  "notes": [
-  "3D Car X-Ray: rotate the car, faults shown at their place",
-  "Live ABS wheel speeds (Service → Checks)",
-  "Live hybrid battery + big battery graph",
-  "Erase and coding now work with the engine running"
+  "Nissan Leaf 2013–2018: full EV battery diagnosis (96 cells, SOH, Hx, weak cell and its module)",
+  "Live load test finds cells with high internal resistance",
+  "BMW support and ENET cable"
  ],
  "notes_ka": [
-  "3D მანქანის რენტგენი: დაატრიალე მანქანა, ხარვეზები ჩანს თავის ადგილზე",
-  "ABS ბორბლის სიჩქარეები ცოცხლად (Service → Checks)",
-  "ჰიბრიდული ბატარეა ცოცხლად + დიდი გრაფიკი",
-  "წაშლა და კოდირება ჩართულ ძრავზეც მუშაობს"
+  "Nissan Leaf 2013–2018: ბატარეის სრული დიაგნოსტიკა (96 უჯრედი, SOH, Hx, სუსტი უჯრედი და მოდული)",
+  "დატვირთვის ტესტი: მაღალი შიდა წინაღობის უჯრედები",
+  "BMW და ENET კაბელი"
  ]
 }

@@ -226,3 +226,49 @@ Read this first when you continue work on this app. It is uploaded with every up
 - Demo: Toyota FL drops to 0 for ~2.5 s every 9 s (matches its C0035); VW all fine.
 - Real-car status: not tested on a real car yet. The user's 2012 CC ABS (03) gave no UDS answer in the log (TP2.0), so it probably can't be read with this adapter.
 - 4.3: at the owner's request, NO engine-running restriction on erasing codes or VW coding writes. The erase PIN override was removed with it. The engine speed and voltage are only logged. Coding writes keep the backup, the fresh read equal to the screen, the read-back check and Restore. If a module itself refuses (NRC 0x22), the app says so; some modules only accept writes with the engine off. Don't add the engine restriction back.
+
+## 4.4: BMW (about 2008–2022) over Bluetooth (D-CAN) and the ENET cable
+- Brand `bmw` from the VIN (WBA, WBS, WBX, WBY, WB1–WB8, 4US, 5UX, 5UM, 5YM, 3AV, X4X, LBV, NC0). MINI is not included.
+- D-CAN over a Bluetooth ELM/STN adapter: extended addressing. Requests go out on 6F1 with the module address as the first byte; answers come back on 600 + address with F1 first. `extOn(ea, 'bmw')` sets ATCAF0, ATFCSH6F1, ATFCSM1, ATCF600, ATCM700 and ATFCSD<ea>300000 (the same approach as ediabaslib's ELM interface). `extOn(ea)` without a kind is still the Toyota 750/758 gateway. `elm.extKind` tracks which one is set. Single-frame requests only (≤ 6 bytes), which covers reads, DTCs and clearing.
+- ENET cable: `Enet.java` (HSFZ, from ediabaslib EdInterfaceEnet.cs).
+  - Discovery: UDP `00 00 00 00 00 11` to port 6811 (255.255.255.255, 169.254.255.255 and each interface's broadcast address). The answer holds DIAGADR, BMWMAC and BMWVIN.
+  - TCP 6801 with TCP_NODELAY. Frame = 4-byte length + 2-byte control + payload. 0x0001 diagnostic data [src F4, dst, UDS…]; 0x0002 acknowledge (ignored); 0x0012 alive check → answer 0x0013 [00 F4]; 0x0040–0x004F / 0x00FF gateway errors → "enetErr".
+  - When Android has a plain Ethernet `Network` (Android 5–10 with a static IP), the sockets are bound to it; with Ethernet tethering, normal routing is used.
+  - Bridge: enetInfo, enetDiscover(ms), enetConnect(ip), enetSend(dst, hex), enetOpen, openTetherSettings. Events: enetFound, enetScanDone, enetRx, enetErr, enetLog, plus the usual connected / disconnected / connectFailed. ACCESS_NETWORK_STATE permission added.
+- `ENX` (JS) stands in for an ELM327 when `state.mode === 'enet'` (`TX()`), so every screen works unchanged.
+  - 6F1 frames go to that module address; 7DF and 7E0 go to the engine computer (12); 7E1 goes to the gearbox (18).
+  - Answers are turned back into ELM-style CAN lines (ISO-TP split). 7F xx 78 waits up to 8 s for the real answer.
+  - ATRV reads OBD PID 42 from the DME.
+  - If the DME does not answer OBD-II over ENET, init still continues, and the VIN from the discovery answer is used.
+- Home screen: "Bluetooth | ENET cable" switch (`LS link`, `setLink` / `paintLink`). Connect with ENET opens `enetFlow()`: it searches, lists the cars found (VIN · IP), takes a manual IP, and has setup help (Android 11+ Ethernet tethering; Android 5–10 static IP 169.254.250.250 / 255.255.0.0, gateway and DNS 0.0.0.0).
+- Features:
+  - Module scan (`bmwScan`): a list of known addresses, then 00–EF on a deep scan. Any 50 or 7F answer to 10 01 counts as a module. ID via 22 F197 / F187 / F18A / F195. DTCs via 19 02, with KWP 18 02 FF FF as a fallback.
+  - BMW codes are shown as BMW hex (6 digits for UDS, 4 for KWP) with an honest "description not in the app" text.
+  - Clear: 14 FF FF FF, or 14 FF FF for KWP. No engine restriction.
+  - Mileage: KOMBI 60 22 D10D, DME 12 22 558E, EGS 18 22 DA23 (×8), module 40 22 1700, plus OBD A6.
+  - Wheel speeds: DSC 29 22 DBE4 (signed /100), with 29 21 01 for the E-series.
+  - Live data: 733 OBDb BMW signals (only those OBDb has not marked debug; little-endian and enum signals left out). Same-name variants are labelled "variant N". Picker items are "B:<addr>:<req>:<i>", with a search field. "Tyre pressures (live)" is a preset.
+  - BMW coding: shows "not yet".
+- Data: OBDb BMW signalsets, CC BY-SA 4.0 (About updated).
+- Demo (browser only): "999 DEMO · BMW" (F30 330i 2018, invented, VIN WBA8E9C50JK000999) on D-CAN, plus a simulated car in the ENET flow. The FL wheel drops to 0 like the Toyota demo.
+- Tests: both demo paths, EN and KA (scan, mileage, wheels, live, picker, clear), and the earlier regressions.
+  - `Enet.java` ran on the desktop JVM, with Android stubs, against a Python fake gateway. Checked: discovery VIN/MAC, alive check answer, request framing, 78 pending passed through, error 0x43.
+  - Not tested on a real BMW yet.
+
+## 4.5 (versionCode 36) — Nissan Leaf 2013–2018 EV battery
+Includes everything from 4.4 (BMW + ENET, never published on its own).
+- Nissan brand added (`BRAND_WMI` JN1/1N4/SJN/5N1…, `BRAND_NAME.nissan`, `brandFromMake`). Leaf detection `isLeaf()`: probe result (`car.leaf`), VIN (`leafVin`: AZ0/AZ1/BZ0/BZ1/ZE0/ZE1 in positions 4–10), or Nissan + model "Leaf".
+- The Leaf answers no OBD-II (it is an EV). `initCar` now asks the battery computer (`leafProbe`: ATSP6, 79B `21 01`) when 0100 gets no answer, reads the VIN from the VCM (797 `21 81`) and continues. This also fixes 999 AUTO LOG, which stopped at "car is not responding" on a Leaf.
+- Leaf modules for the scan (`LEAF_MOD`, `brandMap11`): 79B LBC, 797 VCM, 743 cluster, 740 ABS, 758 TPMS.
+- Battery computer (LBC) 79B → 7BB, service 21 (`leafRead`, raw answers logged as `LEAF …` lines):
+  - 01: pack V (bytes 18–19 /100), 12 V (20–21 mV), insulation kΩ (22–23), AZE0/ZE0: Hx 26–27 /100, SOC 29–31 /10000, Ah 32–35 /10000; ZE1: SOC 31–33, Ah 35–37. Raw LBC current (0–3, /1024 assumed) only logged.
+  - 02: 96 cell-pair voltages (mV), pack V at 192–193. 04: 3–4 sensors (2 bytes raw + 1 byte °C). 06: balancing shunts, 1 bit per cell, LSB first (Battery-Emulator layout, not yet confirmed here).
+  - 61: Hx (0–1, ZE1), SOH (2–3 /100), bars (4), ZE1 capacity (12–15 /10000). 62: L1/L2 and quick-charge counts. 83 part no., 84 serial. DTCs 19 02 0E (then FF).
+  - VCM 797 → 79A, 22: 1248 HV current (signed /2 A), 1103 12 V (/12.5), 1203 QC count, 1205 L1/L2 count. Cluster 743 22 0E01 odometer (2018+, also in `ODO_SRC.nissan`).
+  - Sources: OBDb Nissan-Leaf (CC BY-SA 4.0), cross-checked with OVMS vehicle_nissanleaf and Battery-Emulator. NOT yet checked on a real Leaf: the first real log decides.
+- Analysis (`leafAnalyse`): each cell against the median: ≤ −50 mV weak (bad), ≤ −25 low, ≤ −15 watch, ≥ +25 high; limits widen under load (> 10 A). SOH (LBC, or Ah ÷ new-pack Ah, pack size guessed from VIN/Ah and changeable per VIN, `LS leafPack`), estimated bars, Hx, temperatures, insulation, 12 V, DTCs. Module number estimated: 24/30 kWh = cell ÷ 2 (48 modules), 40 kWh = cell ÷ 4.
+- Live load test (`leafLiveStart`): cells + VCM current every ~1.5–2.5 s, keeps the calmest and the hardest stable read; per cell (V_rest − V_load) ÷ ΔI = resistance of that cell pair in mΩ; flags ×1.5 and +15 mV (bad), ×1.25 and +8 mV (watch). Needs ΔI ≥ 20 A.
+- New page `p-leaf` (Service → Nissan service functions, and Service → Checks "Leaf EV battery"): verdict, 8 tiles, 96-cell map (tap a cell), problem cells with module, stats, temperatures, charges, part/serial, LBC codes, Ask AI, "Share battery report" (text file with all decoded values + raw hex). Cell graph reuses `p-hvg`. Result saved as visit check `lf` (customer PDF + car history).
+- Misfire / fuel-trim checks hidden for the Leaf.
+- 999 AUTO LOG: the "hv" step reads the Leaf battery (full read + 6 quick re-reads with current) and writes every raw answer to the log.
+- Demo (browser only): "999 DEMO · Nissan Leaf" (2015 SV, 24 kWh, invented, VIN 1N4AZ0CP2FC000999): cell 23 low at rest, cell 57 high resistance under load, cell 71 high and balancing.
