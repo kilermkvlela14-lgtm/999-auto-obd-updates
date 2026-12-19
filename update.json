@@ -1,15 +1,15 @@
 {
- "versionCode": 39,
- "versionName": "4.8",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_39.apk",
- "sha256": "16f051b006df46e2f3f4e5856bfb0fd3de24d6be90daab490d31b48541afe656",
- "size": 1987713,
+ "versionCode": 40,
+ "versionName": "4.9",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_40.apk",
+ "sha256": "30f4ea25724bf63b88012eada4a10abea44a6ae04be6a94b150c2b2b6f8f0b17",
+ "size": 1991809,
  "notes": [
-  "Leaf: big mV on top = highest minus lowest cell, stays on top while scrolling",
-  "Leaf: 40 kWh pack view matches a real pack (12 rear, 2 stacks of 3 per side)"
+  "Leaf: each section (front left, front right, rear) opens in its own window with its cells",
+  "Connect: tapping the adapter now always works (OBDLink LX and others)"
  ],
  "notes_ka": [
-  "Leaf: დიდი mV ზემოთ — მაღალი და დაბალი უჯრედის სხვაობა, გადახვევისას ზემოთ რჩება",
-  "Leaf: 40 kWh ბატარეის ხედი რეალური ფოტოს მიხედვით (უკან 12, თითო მხარეს 2 სტეკი 3-3)"
+  "Leaf: თითო სექცია (წინა მარცხენა, წინა მარჯვენა, უკანა) ცალკე ფანჯარაში იხსნება თავისი უჯრედებით",
+  "დაკავშირება: ადაპტერზე დაჭერა ახლა ყოველთვის მუშაობს (OBDLink LX და სხვა)"
  ]
 }

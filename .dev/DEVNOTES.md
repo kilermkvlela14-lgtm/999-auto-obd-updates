@@ -299,3 +299,8 @@ Includes everything from 4.4 (BMW + ENET, never published on its own).
 ## 4.8 (versionCode 39) — held until "send update"
 - Leaf: top big number = whole-battery cell difference in mV (highest − lowest cell, like LeafSpy; amber ≥60, red ≥150), highest/lowest cell under it; pack V moved to a tile. Same mV pill (with pack V, kWh) stays at the top centre once the big number scrolls away; live-updated; tap to scroll up.
 - Leaf 40 kWh top view now follows a real pack photo: 12 upright modules in the rear stack, and 4 flat stacks of 3 modules (2 per side, front + back). Series order inside the stacks is still assumed (left: M13–15 back, M16–18 front; right: M19–21 front, M22–24 back).
+
+## 4.9 (versionCode 40)
+- Leaf: each pack section (front left, front right, rear) opens its own window (page p-lfsec): section highest − lowest cell mV, average vs pack, highest/lowest cell, then each module in its physical order with its cells (live voltage + mV). Tabs switch sections; live test keeps running there; back returns to the pack view.
+- Connect: the adapter list no longer re-renders/re-sorts on every BLE advert (taps were lost or hit another row). Stable order, in-place RSSI updates, no re-render while a finger is on the list, double-tap guard.
+- Android: BLE scan/discovery stopped before connecting (Classic and BLE); one automatic BLE retry (status 133); only one Classic connect at a time (a 2nd tap opened a 2nd RFCOMM socket to the same adapter, e.g. OBDLink LX, and both failed).
