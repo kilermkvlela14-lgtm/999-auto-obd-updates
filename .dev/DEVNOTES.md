@@ -325,3 +325,7 @@ Includes everything from 4.4 (BMW + ENET, never published on its own).
 - Swap note: dash bars come from the CAN bridge. Bars reset NOT added: no verified LBC command, and writing 12 bars is not a measurement.
 - Recorder (home screen under Bluetooth/ENET + Service › Tools, page p-rec; connects first if needed): ATMA listen only (ATCSM1 silent, ATCF700/ATCM700), lines with time, share as text. Never replayed.
   For decoding what Launch/Autel send (user asked about a bars reset; only to be added if it is a plain documented routine with no security key and real re-measurement).
+
+### 5.2 (held)
+- Car history removed (user request): car tab and Service row gone; visits from older versions cleared at start; only the current visit is kept (its report and service record still work). Recorder: "All CAN ids" option (default on for VW).
+- Leaf energy use page p-lfpow (VCM 1146 motor x40 W, 1151 climate x250, 1152 aux x100, 121A speed /10; economy and range from this screen only). Leaf tyre pressures p-lftyre (listen 0x385, b2-5 FL FR RR RL /4 PSI) under ABS wheel speeds. Leaf rows in Service only while connected to a Leaf (lfOn()).

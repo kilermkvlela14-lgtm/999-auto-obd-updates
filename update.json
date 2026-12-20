@@ -1,15 +1,15 @@
 {
- "versionCode": 42,
- "versionName": "5.1",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_42.apk",
- "sha256": "10f89c5c1796e297621c935958aaf11e5be0312634c4d4430580581607f2b57e",
- "size": 2004097,
+ "versionCode": 43,
+ "versionName": "5.2",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_43.apk",
+ "sha256": "e055a5138470dc2b7c586be0cc77079b6e18e3f78b1088b316dd12e1109e8789",
+ "size": 2008193,
  "notes": [
-  "Leaf: Hx fixed, pack layout from Nissan's manual, energy from Gids (as LeafSpy)",
-  "Leaf: live charging screen (kW, AC/DC, cells) and Record another tool"
+  "Leaf: live energy use and tyre pressures (shown only when connected to a Leaf)",
+  "Car history removed; recorder: all CAN ids for VW"
  ],
  "notes_ka": [
-  "Leaf: Hx შესწორდა, ბატარეის განლაგება Nissan-ის სახელმძღვანელოთი, ენერგია Gids-ით (როგორც LeafSpy)",
-  "Leaf: დამუხტვის ეკრანი ცოცხლად (kW, AC/DC, უჯრედები) და სხვა აპარატის ჩაწერა"
+  "Leaf: ენერგიის ხარჯი ცოცხლად და საბურავების წნევა (მხოლოდ Leaf-თან დაკავშირებისას)",
+  "მანქანების ისტორია წაიშალა, სხვა აპარატის ჩაწერა VW-სთვის (ყველა CAN id)"
  ]
 }
