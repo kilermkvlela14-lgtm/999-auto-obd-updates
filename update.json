@@ -1,15 +1,15 @@
 {
- "versionCode": 45,
- "versionName": "5.4",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_45.apk",
- "sha256": "8fe348d7a4c6ca5fc5baa5198db92e822fb124c40f1554c9edaee3e09135b43a",
+ "versionCode": 46,
+ "versionName": "5.5",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_46.apk",
+ "sha256": "eca63be3fd40f7107f0350f5c462ef5bf2961d1ab31f4654636ee002033bcd2c",
  "size": 2012289,
  "notes": [
-  "New: 'Read this car for support' — raw read-only log of every module, to send in",
-  "Helps add GM / Chevrolet and other cars"
+  "Deep read log now also looks for GM body modules (0x241-0x24F) and logs GM fault-code format",
+  "Read-only — changes nothing"
  ],
  "notes_ka": [
-  "ახალი: „მანქანის წაკითხვა დახმარებისთვის“ — ყველა ბლოკის ნედლი ლოგი (მხოლოდ კითხვა), გასაგზავნად",
-  "GM / Chevrolet და სხვა მანქანების დასამატებლად"
+  "„მანქანის წაკითხვა დახმარებისთვის“ ახლა GM-ის კორპუსის ბლოკებსაც ეძებს (0x241–0x24F) და GM-ის ერორების ფორმატსაც იწერს",
+  "მხოლოდ კითხვა — არაფერს ცვლის"
  ]
 }

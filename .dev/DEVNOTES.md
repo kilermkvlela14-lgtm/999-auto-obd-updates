@@ -360,3 +360,22 @@ Principles kept in code review: don't invent commands (only ones seen in a real 
 - Wiring: TITLES.dlog; back-button chain (header + onBack) include p-dlog→dlogBack; iniEnter routes state.afterConn==='dlog'→dlogOpen after connect.
 - Best-quality alternative still the recorder (listen-only) + Launch/Autel on the car for DTC ground truth; deep log is the standalone single-adapter path.
 - Verified: dlog.js in demo (vag) → 7 modules found, 110 lines, raw responses logged, errs []; smoke45 5 cars errs [] (no regression).
+
+## GM / Chevrolet Cruze — verified from a real deep-read log (2011 1.4, HS bus via Carista/STN1151)
+Ground truth from one car (VIN kept out of notes). HS-CAN 11-bit 500k, pins 6/14.
+- Responders on 0x700–0x7F7: powertrain 7E0 (ECM), 7E2, 7E3 (resp 7E8/7EA/7EB) + one module 7F1 (resp 7F9). NOTE: discovery also listed 7E8/7EA/7EB themselves — a bug: it added broadcast RESPONSE ids as modules; they return NO DATA when probed as a request header. Fix: drop 0x7E8–0x7EF and the (found+8) echoes from the probe list.
+- PROTOCOL DIALECT (key finding):
+  - Powertrain 7E0/7E2/7E3 = GMLAN GMW3110. UDS 0x22 ReadDataByIdentifier present but standard F1xx DIDs → NRC 0x31 (out of range). UDS 0x19 ReadDTC → NRC 0x11 (service not supported). GMLAN 0x1A ReadDataByIdentifier WORKS: 1A90 → positive 5A 90 + VIN; 1AB0 → 1 byte; 1AC1 → 4 bytes. 0x10 service present (1001 → 7F 10 12 subfn-not-supported; 1003 → positive 50).
+  - 7F1 (resp 7F9) = UDS ISO 14229. 22F190 → positive 62 F190 + VIN. 0x1A → NRC 0x11 (not supported). Opposite dialect to powertrain. Identity TBD.
+  - So the Cruze is mixed: GMLAN powertrain + at least one UDS module. GM DTCs on GMLAN modules need service 0xA9 (ReadDiagnosticInformation) — NOT probed yet; add to the logger next.
+- ENGINE already fully readable via GENERIC OBD (no GM code needed): Mode 03 = 0 confirmed, MIL off; Mode 07 pending = P0301, P0480; Mode 0A permanent = P0171, P0480, P0301 (+ 7EB permanent P2635). GM uses a count byte after 43/47/4A then DTC pairs.
+- NOT seen: ABS/EBCM, SRS/airbag, BCM, IPC. Either on the LS single-wire GMLAN bus (pin 1, unreachable on pins 6/14) OR on HS-GMLAN with 11-bit diagnostic ids OUTSIDE 0x700–0x7F7 (GM body/chassis often use lower ids). To find them without guessing: record a Launch/Autel full scan (Record another tool) to capture their exact request ids + services, then widen the logger sweep to those ids.
+
+## 5.5 (versionCode 46) — deep-read log improvements for GM
+From the first real Cruze log: powertrain = GMLAN (service 1A), not UDS; body/chassis modules not on 0x700–0x7F7. Three safe, read-only changes to the deep-read log:
+- Discovery: map broadcast RESPONSE ids back to request ids; no longer lists 7E8–7EF echoes as modules.
+- Per-module battery: added GMLAN DTC probes A98112 (A9 81 mask 12) and A9A1, so GM modules' DTC format is captured.
+- New GM GMLAN body/chassis phase: probes candidate ids 0x241–0x24F (BCM 241, EBCM 243, radio 244, IPC 24C …; GMW3110, community-documented — NOT GM spec), response id = request+0x400, via ATCRA per id; sends 1A90/A98112/1AB0, logs raw, records any that answer. ATCRA cleared after.
+- All read-only (1A/A9/22/19/10/3E). No writes, no security, no routines. IDs are probed and logged only; the app makes no claims from them.
+- Verified: dlog demo (vag) 141 lines, GM phase logs "no response" cleanly, A9 probes logged, no echo modules, errs []; smoke45 5 cars errs [].
+- Next input still best from a Launch/Autel recording for exact body-module ids + DTC format, but a 5.5 deep-read log alone should now reach GM body modules if they sit on the HS bus at 0x24x.
