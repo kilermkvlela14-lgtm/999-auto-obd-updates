@@ -1,15 +1,15 @@
 {
- "versionCode": 52,
- "versionName": "5.11",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_52.apk",
- "sha256": "b03d86202b5e0d3aa9cdb6276a2dd98c7bf22a76ca2b32d1206374d83c44c53d",
- "size": 2020481,
+ "versionCode": 53,
+ "versionName": "5.12",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_53.apk",
+ "sha256": "62a98b4389c265e8c3fc896bb24616f654102812ef664c133a4d461c5684d46f",
+ "size": 2024577,
  "notes": [
-  "New ⚡ Power run test — floor it from a stop then lift off: shows peak power (kW), voltage drop and which cells sag most",
-  "Battery live now starts by itself when you open the battery section"
+  "New 💧 Leak check — finds the cell that leaks charge: take a baseline, leave the car off overnight, then compare. Shows the exact leaking cell and module",
+  "Also shows the HV isolation value (leak to the car body)"
  ],
  "notes_ka": [
-  "ახალი ⚡ სიმძლავრის ტესტი: ადგილიდან ბოლომდე აჩქარდი, გაუშვი გაზი — ნახავ პიკურ სიმძლავრეს (kW), ძაბვის ვარდნას და რომელი უჯრედები ეცემა ყველაზე მეტად.",
-  "ბატარეის ცოცხალი ტესტი ახლა თავისით იწყება, როცა ბატარეის განყოფილებას გახსნი."
+  "ახალი 💧 გაჟონვის ტესტი: პოულობს უჯრედს, რომელიც თავისით კარგავს მუხტს. გააკეთე საბაზისო გაზომვა, დატოვე მანქანა ღამით გამორთული, შემდეგ შეადარე — გაჩვენებს ზუსტად რომელი უჯრედი და მოდული ჟონავს.",
+  "ასევე გაჩვენებს მაღალი ძაბვის იზოლაციას (გაჟონვა ძარაზე)."
  ]
 }

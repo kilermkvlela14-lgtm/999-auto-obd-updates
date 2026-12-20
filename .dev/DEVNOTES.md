@@ -418,3 +418,11 @@ From the first real Cruze log: powertrain = GMLAN (service 1A), not UDS; body/ch
 - **Untestable with real current in-container** (demo current is ~0): in-container tests confirm the flow runs, auto-finishes, and the result card renders (injected pull → correct kW/A/sag/regen and worst-cell pick), with no errors. Needs a real-car run to confirm the captured numbers.
 
 **Battery live auto-start** (`openLeaf`): opening the battery section now starts the live test by itself (reads the battery if needed, then `leafLiveStart`), instead of waiting for a tap on "Live load test". A power run in progress is not interrupted. Verified: hvL.on + lf.live set on open, no regression across all demo brands.
+
+## 5.12 — Self-discharge (leak) check
+New page `p-lfleak` (💧 Leak check button in the Leaf battery section), functions `lfLeakOpen/Back/Clear/Read/Snap/Calc/Paint`.
+- Finds a cell that leaks charge (self-discharges) while the car sits. A single reading can't tell a leaking cell from a merely weak one, so it takes a **baseline** snapshot now (96 cell mV + SOC + insulation), the user leaves the car OFF for a few hours (best overnight), then **Compare** reads again.
+- Calc: pack-median drop = normal self-discharge of the whole pack; a cell whose drop exceeds the median by a threshold (5 mV ≥8 h, 8 mV ≥2 h, 12 mV under 2 h — bigger margin for short intervals since cell voltage is ~1 mV resolution) is the leaker, reported by cell # and module (M), with a mV/day rate when ≥2 h. Under 2 h it shows an "early result, leave it longer" warning.
+- Baseline persisted per VIN in LS `leafLeak`. Warns if the car isn't at rest (|current|>12 A) when reading. Reads only.
+- Also surfaces the pack **HV isolation** value (o.insul, kΩ; <300 flagged) as a separate "leak to car body" readout, honestly labelled whole-pack (can't localise to a cell).
+- **Untestable with real self-discharge in-container**: demo gives two near-identical reads, so detection was verified by injecting a known leaker (cell #50, +40 mV over 6 h → correctly flagged, pack drift 6 mV ignored, module shown). No regression across demo brands. Needs a real baseline→overnight→compare run on the car to confirm thresholds.
