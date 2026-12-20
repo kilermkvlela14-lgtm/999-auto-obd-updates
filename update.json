@@ -1,15 +1,14 @@
 {
- "versionCode": 46,
- "versionName": "5.5",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_46.apk",
- "sha256": "eca63be3fd40f7107f0350f5c462ef5bf2961d1ab31f4654636ee002033bcd2c",
- "size": 2012289,
+ "versionCode": 47,
+ "versionName": "5.6",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_47.apk",
+ "sha256": "11d5e1bcea1ebce8ee1921230b9d07e94ac883098a38b09245dac458c4a022f5",
+ "size": 2016385,
  "notes": [
-  "Deep read log now also looks for GM body modules (0x241-0x24F) and logs GM fault-code format",
-  "Read-only — changes nothing"
+  "LeafSpy-style battery cell graph (◀ ▶ to change the mV scale)",
+  "Battery shows faster + live refresh faster + AZE0 2013-2017 odometer (mileage check)"
  ],
  "notes_ka": [
-  "„მანქანის წაკითხვა დახმარებისთვის“ ახლა GM-ის კორპუსის ბლოკებსაც ეძებს (0x241–0x24F) და GM-ის ერორების ფორმატსაც იწერს",
-  "მხოლოდ კითხვა — არაფერს ცვლის"
+  "ბატარეის გრაფიკი LeafSpy-ის მსგავსად (◀ ▶ მასშტაბი) · ბატარეა უფრო სწრაფად ჩანს · AZE0 (2013–2017) გარბენი"
  ]
 }
