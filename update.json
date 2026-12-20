@@ -1,14 +1,14 @@
 {
- "versionCode": 49,
- "versionName": "5.8",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_49.apk",
- "sha256": "4b738e962f1651104b482a8ef28ad1973556803d192a54d8050fee9a284b97e0",
+ "versionCode": 50,
+ "versionName": "5.9",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_50.apk",
+ "sha256": "766241608f74a8fc49b19f83c859a9c059232440eaac0559d4812b3d60118c9a",
  "size": 2016385,
  "notes": [
-  "Faster connect — the app remembers the last protocol instead of searching every time",
+  "Live load test keeps running when you open the graph, and its data is kept when you check charging/energy",
   ""
  ],
  "notes_ka": [
-  "უფრო სწრაფი დაკავშირება — აპი ახსოვს ბოლო პროტოკოლს და აღარ ეძებს ყველას თავიდან"
+  "დატვირთვის ტესტი აღარ ჩერდება გრაფიკზე/დამუხტვაზე/ენერგიაზე გადასვლისას — მონაცემები ნარჩუნდება და გრძელდება"
  ]
 }

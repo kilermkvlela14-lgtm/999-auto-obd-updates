@@ -392,3 +392,8 @@ From the first real Cruze log: powertrain = GMLAN (service 1A), not UDS; body/ch
 
 ## 5.8 — Faster connect (remember the protocol)
 - Connect was slow mainly because every connect ran ATSP0 auto-search + a 15 s 0100 probe. Added saveConnCache(proto, leaf) keyed by state.devName (localStorage 'connCache'): on connect, try the adapter's last protocol first — for a cached CAN car do ATSP<proto> + 0100 (5 s); for a cached Leaf go straight to leafProbe (skips the dead 0100 wait entirely). Falls back to ATSP0 15 s if nothing answers, then re-reads ATDPN and re-caches the real proto (self-correcting if the car type changed). Cache saved on all three success paths (fast leaf, first-time leaf, normal). ENET/manual untouched. Can't be tested in demo (initCar only runs against a real adapter); guarded fallback keeps old behavior if the guess is wrong.
+
+## 5.9 — Live load test survives navigation
+- Bug: starting the Leaf live load test, then opening Read again / Charging / Energy / Graph stopped it and wiped the collected rest/load data.
+- Graph now coexists: lfGraphBack no longer calls hvLiveStop, so leaving the graph keeps the test running (the live loop's open() already includes p-leaf). Opening the graph already kept it running.
+- Resume instead of wipe: leafLiveStart now tags lf.live with the connEpoch (ep) and only resets lf.live when there is none for this connection (new connect or after a full re-read, which sets lf.live=null). So Charging/Energy still pause the loop (they poll the same bus) but the rest/load/ser data is kept, and pressing "Live load test" again resumes the same test. Verified: tag + series preserved across graph→back and stop→restart.
