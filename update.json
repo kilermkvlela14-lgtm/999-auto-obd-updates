@@ -1,15 +1,15 @@
 {
- "versionCode": 41,
- "versionName": "5.0",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_41.apk",
- "sha256": "c8559b3444466681fec460df6469943da9bbdad3cc4d3c9277365e17d4a3074b",
- "size": 1991809,
+ "versionCode": 42,
+ "versionName": "5.1",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_42.apk",
+ "sha256": "10f89c5c1796e297621c935958aaf11e5be0312634c4d4430580581607f2b57e",
+ "size": 2004097,
  "notes": [
-  "Fix: Connect works again and the bottom menu is back",
-  "Cancel button while connecting, 45 s time limit"
+  "Leaf: Hx fixed, pack layout from Nissan's manual, energy from Gids (as LeafSpy)",
+  "Leaf: live charging screen (kW, AC/DC, cells) and Record another tool"
  ],
  "notes_ka": [
-  "შესწორება: Connect ადაპტერზე დაჭერისას აღარ ჩერდება, ქვედა მენიუ დაბრუნდა",
-  "დაკავშირებისას Cancel ღილაკი და 45 წამის ლიმიტი"
+  "Leaf: Hx შესწორდა, ბატარეის განლაგება Nissan-ის სახელმძღვანელოთი, ენერგია Gids-ით (როგორც LeafSpy)",
+  "Leaf: დამუხტვის ეკრანი ცოცხლად (kW, AC/DC, უჯრედები) და სხვა აპარატის ჩაწერა"
  ]
 }
