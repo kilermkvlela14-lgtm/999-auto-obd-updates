@@ -1,15 +1,15 @@
 {
- "versionCode": 40,
- "versionName": "4.9",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_40.apk",
- "sha256": "30f4ea25724bf63b88012eada4a10abea44a6ae04be6a94b150c2b2b6f8f0b17",
+ "versionCode": 41,
+ "versionName": "5.0",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_41.apk",
+ "sha256": "c8559b3444466681fec460df6469943da9bbdad3cc4d3c9277365e17d4a3074b",
  "size": 1991809,
  "notes": [
-  "Leaf: each section (front left, front right, rear) opens in its own window with its cells",
-  "Connect: tapping the adapter now always works (OBDLink LX and others)"
+  "Fix: Connect works again and the bottom menu is back",
+  "Cancel button while connecting, 45 s time limit"
  ],
  "notes_ka": [
-  "Leaf: თითო სექცია (წინა მარცხენა, წინა მარჯვენა, უკანა) ცალკე ფანჯარაში იხსნება თავისი უჯრედებით",
-  "დაკავშირება: ადაპტერზე დაჭერა ახლა ყოველთვის მუშაობს (OBDLink LX და სხვა)"
+  "შესწორება: Connect ადაპტერზე დაჭერისას აღარ ჩერდება, ქვედა მენიუ დაბრუნდა",
+  "დაკავშირებისას Cancel ღილაკი და 45 წამის ლიმიტი"
  ]
 }
