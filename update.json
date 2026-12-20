@@ -1,15 +1,15 @@
 {
- "versionCode": 51,
- "versionName": "5.10",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_51.apk",
- "sha256": "b18a4d35c2ecffe31d56ca594774ac7c62689dfdd30875bc4ecd7ec7fa64ce82",
- "size": 2016385,
+ "versionCode": 52,
+ "versionName": "5.11",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_52.apk",
+ "sha256": "b03d86202b5e0d3aa9cdb6276a2dd98c7bf22a76ca2b32d1206374d83c44c53d",
+ "size": 2020481,
  "notes": [
-  "Faster live battery readings — the cell graph refreshes about twice as fast",
-  "Auto-reconnect: if the car is switched off and back on, the app reconnects by itself without a full re-scan"
+  "New ⚡ Power run test — floor it from a stop then lift off: shows peak power (kW), voltage drop and which cells sag most",
+  "Battery live now starts by itself when you open the battery section"
  ],
  "notes_ka": [
-  "ბატარეის ცოცხალი წაკითხვა უფრო სწრაფია — გრაფიკი თითქმის ორჯერ უფრო სწრაფად განახლდება.",
-  "ავტომატური ხელახალი დაკავშირება: თუ მანქანას გამორთავ და ისევ ჩართავ, აპი თვითონ დაუკავშირდება სრული სკანირების გარეშე."
+  "ახალი ⚡ სიმძლავრის ტესტი: ადგილიდან ბოლომდე აჩქარდი, გაუშვი გაზი — ნახავ პიკურ სიმძლავრეს (kW), ძაბვის ვარდნას და რომელი უჯრედები ეცემა ყველაზე მეტად.",
+  "ბატარეის ცოცხალი ტესტი ახლა თავისით იწყება, როცა ბატარეის განყოფილებას გახსნი."
  ]
 }
