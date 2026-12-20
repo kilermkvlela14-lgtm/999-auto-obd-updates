@@ -1,14 +1,15 @@
 {
- "versionCode": 50,
- "versionName": "5.9",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_50.apk",
- "sha256": "766241608f74a8fc49b19f83c859a9c059232440eaac0559d4812b3d60118c9a",
+ "versionCode": 51,
+ "versionName": "5.10",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_51.apk",
+ "sha256": "b18a4d35c2ecffe31d56ca594774ac7c62689dfdd30875bc4ecd7ec7fa64ce82",
  "size": 2016385,
  "notes": [
-  "Live load test keeps running when you open the graph, and its data is kept when you check charging/energy",
-  ""
+  "Faster live battery readings — the cell graph refreshes about twice as fast",
+  "Auto-reconnect: if the car is switched off and back on, the app reconnects by itself without a full re-scan"
  ],
  "notes_ka": [
-  "დატვირთვის ტესტი აღარ ჩერდება გრაფიკზე/დამუხტვაზე/ენერგიაზე გადასვლისას — მონაცემები ნარჩუნდება და გრძელდება"
+  "ბატარეის ცოცხალი წაკითხვა უფრო სწრაფია — გრაფიკი თითქმის ორჯერ უფრო სწრაფად განახლდება.",
+  "ავტომატური ხელახალი დაკავშირება: თუ მანქანას გამორთავ და ისევ ჩართავ, აპი თვითონ დაუკავშირდება სრული სკანირების გარეშე."
  ]
 }
