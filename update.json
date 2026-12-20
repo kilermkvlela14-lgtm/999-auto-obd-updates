@@ -1,14 +1,14 @@
 {
- "versionCode": 47,
- "versionName": "5.6",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_47.apk",
- "sha256": "11d5e1bcea1ebce8ee1921230b9d07e94ac883098a38b09245dac458c4a022f5",
+ "versionCode": 48,
+ "versionName": "5.7",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_48.apk",
+ "sha256": "a135a8c07754f9895e20e7eb049b5790cc8082d6771926548fc072fcad1d7e14",
  "size": 2016385,
  "notes": [
-  "LeafSpy-style battery cell graph (◀ ▶ to change the mV scale)",
-  "Battery shows faster + live refresh faster + AZE0 2013-2017 odometer (mileage check)"
+  "Cell graph now opens full screen (tap the chart or ⛶) — big tall bars like LeafSpy",
+  ""
  ],
  "notes_ka": [
-  "ბატარეის გრაფიკი LeafSpy-ის მსგავსად (◀ ▶ მასშტაბი) · ბატარეა უფრო სწრაფად ჩანს · AZE0 (2013–2017) გარბენი"
+  "ბატარეის გრაფიკი ახლა სრულ ეკრანზე (⛶ ან შეეხე გრაფიკს) · მაღალი ზოლები LeafSpy-ის მსგავსად"
  ]
 }
