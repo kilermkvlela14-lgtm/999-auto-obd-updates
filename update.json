@@ -1,14 +1,14 @@
 {
- "versionCode": 48,
- "versionName": "5.7",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_48.apk",
- "sha256": "a135a8c07754f9895e20e7eb049b5790cc8082d6771926548fc072fcad1d7e14",
+ "versionCode": 49,
+ "versionName": "5.8",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_49.apk",
+ "sha256": "4b738e962f1651104b482a8ef28ad1973556803d192a54d8050fee9a284b97e0",
  "size": 2016385,
  "notes": [
-  "Cell graph now opens full screen (tap the chart or ⛶) — big tall bars like LeafSpy",
+  "Faster connect — the app remembers the last protocol instead of searching every time",
   ""
  ],
  "notes_ka": [
-  "ბატარეის გრაფიკი ახლა სრულ ეკრანზე (⛶ ან შეეხე გრაფიკს) · მაღალი ზოლები LeafSpy-ის მსგავსად"
+  "უფრო სწრაფი დაკავშირება — აპი ახსოვს ბოლო პროტოკოლს და აღარ ეძებს ყველას თავიდან"
  ]
 }
