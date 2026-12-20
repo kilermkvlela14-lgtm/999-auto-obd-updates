@@ -351,3 +351,12 @@ Principles kept in code review: don't invent commands (only ones seen in a real 
 - renderSvBrand: honest Chevrolet/GM note — full scan reads engine, transmission and any module on the standard protocol (codes + live data); GM body/chassis modules that use GMLAN (GMW3110) or the single-wire low-speed bus may not report yet; that part is being added.
 - NOT done (deliberately, per the no-invented-commands rule): GMLAN service dialect ($1A ReadDataByIdentifier, $A9 ReadDiagnosticInformation). 2011 Cruze enhanced modules use GMW3110, not UDS $22/$19, so their DTCs likely won't read via the current UDS path. To add: need a recording/scan from a real Cruze (Launch/Autel via the recorder), then implement $A9 against verified data and verify each module's codes. Low-speed single-wire GMLAN (SAE J2411, pin 1) is not reachable on a pins-6/14 BT adapter.
 - Verified: brand detection for 1G1/KL1 Cruze + all existing brands (no regression); boot smoke test 5 demo cars errs []; Chevrolet service screen renders note, CAN scan enabled.
+
+## 5.4 (versionCode 45) — Deep read log (for support)
+- New page p-dlog + home-screen button "Read this car for support" (blue dot, under "Record another tool"). deepLog() runs a READ-ONLY probe of the whole car with just our adapter (no second scanner needed) and saves a raw text log to share.
+- What it does: generic OBD (0100/0101/0105/0120/0140/0902/03/07/0A on 7DF), then 11-bit module discovery (broadcast 1001 + 0x700–0x7F7 sweep), then per responding module a read-only probe battery: UDS 1001/1003/3E00/22F190/22F18C/22F194/22F195/1902FF and GMLAN candidates 1A90/1AB0/1AC1. Logs each as "<addr> | <req> (note) | <raw>".
+- Purpose: on a GM/Chevrolet car this shows, from the real car, which modules answer and in which dialect (UDS 22/19 vs GMLAN 1A) — the exact input needed to add GMLAN DTC reading. Raw only; the app makes no claims from it.
+- Strictly read-only: session control, tester present, ReadDataByIdentifier, ReadDTC. No 2E/3B writes, no 27 security, no 31 routines, no AE device control. Reuses udsSetup/elm.req/udsRestore; udsRestore() in finally.
+- Wiring: TITLES.dlog; back-button chain (header + onBack) include p-dlog→dlogBack; iniEnter routes state.afterConn==='dlog'→dlogOpen after connect.
+- Best-quality alternative still the recorder (listen-only) + Launch/Autel on the car for DTC ground truth; deep log is the standalone single-adapter path.
+- Verified: dlog.js in demo (vag) → 7 modules found, 110 lines, raw responses logged, errs []; smoke45 5 cars errs [] (no regression).

@@ -1,15 +1,15 @@
 {
- "versionCode": 44,
- "versionName": "5.3",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_44.apk",
- "sha256": "b97bcd38735abd67150a209bc9915d778ad9ab0a03ee8b41b5b4ee4b6f052fba",
- "size": 2008193,
+ "versionCode": 45,
+ "versionName": "5.4",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_45.apk",
+ "sha256": "8fe348d7a4c6ca5fc5baa5198db92e822fb124c40f1554c9edaee3e09135b43a",
+ "size": 2012289,
  "notes": [
-  "Chevrolet support: Cruze and other GM cars recognized — engine, transmission and standard-protocol modules scan",
-  "GM-specific (GMLAN) modules are being added next"
+  "New: 'Read this car for support' — raw read-only log of every module, to send in",
+  "Helps add GM / Chevrolet and other cars"
  ],
  "notes_ka": [
-  "Chevrolet-ის ამოცნობა: Cruze და სხვა GM მანქანები — ძრავი, კოლოფი და სტანდარტული ბლოკების სრული სკანირება",
-  "GM-ის ფარული (GMLAN) ბლოკები ემატება"
+  "ახალი: „მანქანის წაკითხვა დახმარებისთვის“ — ყველა ბლოკის ნედლი ლოგი (მხოლოდ კითხვა), გასაგზავნად",
+  "GM / Chevrolet და სხვა მანქანების დასამატებლად"
  ]
 }
