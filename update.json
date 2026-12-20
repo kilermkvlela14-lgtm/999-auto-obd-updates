@@ -1,15 +1,15 @@
 {
- "versionCode": 43,
- "versionName": "5.2",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_43.apk",
- "sha256": "e055a5138470dc2b7c586be0cc77079b6e18e3f78b1088b316dd12e1109e8789",
+ "versionCode": 44,
+ "versionName": "5.3",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_44.apk",
+ "sha256": "b97bcd38735abd67150a209bc9915d778ad9ab0a03ee8b41b5b4ee4b6f052fba",
  "size": 2008193,
  "notes": [
-  "Leaf: live energy use and tyre pressures (shown only when connected to a Leaf)",
-  "Car history removed; recorder: all CAN ids for VW"
+  "Chevrolet support: Cruze and other GM cars recognized — engine, transmission and standard-protocol modules scan",
+  "GM-specific (GMLAN) modules are being added next"
  ],
  "notes_ka": [
-  "Leaf: ენერგიის ხარჯი ცოცხლად და საბურავების წნევა (მხოლოდ Leaf-თან დაკავშირებისას)",
-  "მანქანების ისტორია წაიშალა, სხვა აპარატის ჩაწერა VW-სთვის (ყველა CAN id)"
+  "Chevrolet-ის ამოცნობა: Cruze და სხვა GM მანქანები — ძრავი, კოლოფი და სტანდარტული ბლოკების სრული სკანირება",
+  "GM-ის ფარული (GMLAN) ბლოკები ემატება"
  ]
 }

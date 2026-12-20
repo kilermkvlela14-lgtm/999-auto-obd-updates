@@ -329,3 +329,25 @@ Includes everything from 4.4 (BMW + ENET, never published on its own).
 ### 5.2 (held)
 - Car history removed (user request): car tab and Service row gone; visits from older versions cleared at start; only the current visit is kept (its report and service record still work). Recorder: "All CAN ids" option (default on for VW).
 - Leaf energy use page p-lfpow (VCM 1146 motor x40 W, 1151 climate x250, 1152 aux x100, 121A speed /10; economy and range from this screen only). Leaf tyre pressures p-lftyre (listen 0x385, b2-5 FL FR RR RL /4 PSI) under ABS wheel speeds. Leaf rows in Service only while connected to a Leaf (lfOn()).
+
+## Log-analysis methodology (agreed Dec 20) — how we decode a recorded function
+User's framework: build a serious multi-brand tool, never crack/steal/bypass security credentials, but never abandon a function just because it *might* be gated — investigate before concluding.
+For each recorded function, produce a report with these fields:
+1. Transport & protocol: physical bus (CAN 11/29-bit, K-line), and protocol — UDS (ISO 14229), KWP2000 (ISO 14230), or OBD-II (ISO 15031). Addressing: request/response CAN ids, ISO-TP framing.
+2. ECU: which module (by address/id) and its role.
+3. Services & commands: each SID and sub-function in order. Key SIDs:
+   - 0x22 ReadDataByIdentifier, 0x19 ReadDTC, 0x14 ClearDTC — reads/clears, almost never gated.
+   - 0x10 DiagnosticSessionControl (0x03 extended, 0x02 programming), 0x3E TesterPresent — session setup.
+   - 0x2E WriteDataByIdentifier, 0x31 RoutineControl (0x01 start), 0x27 SecurityAccess, 0x34-0x37 transfer, 0x28 CommunicationControl, 0x85 ControlDTCSetting.
+4. Security required? Look for 0x27 (seed request sub-fn odd, send-key even) BEFORE the write/routine, and for a 0x7F <sid> 0x33 (securityAccessDenied) / 0x35 (invalidKey) negative response. No 0x27 and no 0x33 = the function ran unauthenticated → implementable.
+5. Legitimate auth available? VW/Audi recent = SFD (needs VW online token / GeKo — we do NOT have it, so SFD-gated functions are out). Others: security-access only if the seed→key algorithm is officially documented/open; we never copy a key computed by another tool from a log (one seed/key pair reveals nothing and copying is the bypass).
+6. Implementable without protected access? reads and any write/routine that completed with a positive response (0x6E / 0x71) and no 0x27 before it.
+7-9. Implement the safe ones (plain command, positive response, re-measures where relevant); document the gated ones with the exact SID and the reason (needs 0x27 level N / SFD / immobilizer) and stop.
+Principles kept in code review: don't invent commands (only ones seen in a real log or an OBDb/OVMS-documented DID); reads ≠ config writes; no safety-critical writes without validation (backup + read-back + Restore already in app); preserve raw logs (recorder shares the raw text, never a cleaned summary).
+
+## 5.3 (versionCode 44) — Chevrolet / GM recognition
+- Added 'chevrolet' brand: BRAND_WMI /^(1G1|2G1|3G1|6G1|9BG|KL1|KL8)/, BRAND_NAME, BRAND_MODELS (Cruze, Aveo, Spark, Lacetti, Captiva, Malibu, Orlando, Trax, Camaro).
+- GM_MOD = {7E0 Engine/ECM, 7E1 Transmission/TCM} (ISO 15765-4 standard powertrain) hooked into brandMap11(). Other GM modules are still found by the existing 0x700–0x7F7 sweep; names left as raw id until confirmed on a real car.
+- renderSvBrand: honest Chevrolet/GM note — full scan reads engine, transmission and any module on the standard protocol (codes + live data); GM body/chassis modules that use GMLAN (GMW3110) or the single-wire low-speed bus may not report yet; that part is being added.
+- NOT done (deliberately, per the no-invented-commands rule): GMLAN service dialect ($1A ReadDataByIdentifier, $A9 ReadDiagnosticInformation). 2011 Cruze enhanced modules use GMW3110, not UDS $22/$19, so their DTCs likely won't read via the current UDS path. To add: need a recording/scan from a real Cruze (Launch/Autel via the recorder), then implement $A9 against verified data and verify each module's codes. Low-speed single-wire GMLAN (SAE J2411, pin 1) is not reachable on a pins-6/14 BT adapter.
+- Verified: brand detection for 1G1/KL1 Cruze + all existing brands (no regression); boot smoke test 5 demo cars errs []; Chevrolet service screen renders note, CAN scan enabled.
