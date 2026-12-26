@@ -1,15 +1,15 @@
 {
- "versionCode": 53,
- "versionName": "5.12",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_53.apk",
- "sha256": "62a98b4389c265e8c3fc896bb24616f654102812ef664c133a4d461c5684d46f",
- "size": 2024577,
+ "versionCode": 54,
+ "versionName": "5.13",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_54.apk",
+ "sha256": "2fa19417220b795d07f351c20def60a6eea84e36488ebf4318c1e0b3e2727b98",
+ "size": 2045057,
  "notes": [
-  "New 💧 Leak check — finds the cell that leaks charge: take a baseline, leave the car off overnight, then compare. Shows the exact leaking cell and module",
-  "Also shows the HV isolation value (leak to the car body)"
+  "New: Engine Health by Sound — record your engine and get an AI acoustic read (possibilities, not a diagnosis)",
+  "Live waveform, level meter and recording-quality check"
  ],
  "notes_ka": [
-  "ახალი 💧 გაჟონვის ტესტი: პოულობს უჯრედს, რომელიც თავისით კარგავს მუხტს. გააკეთე საბაზისო გაზომვა, დატოვე მანქანა ღამით გამორთული, შემდეგ შეადარე — გაჩვენებს ზუსტად რომელი უჯრედი და მოდული ჟონავს.",
-  "ასევე გაჩვენებს მაღალი ძაბვის იზოლაციას (გაჟონვა ძარაზე)."
+  "ახალი: ძრავის ჯანმრთელობა ხმით — ჩაწერე ძრავა და მიიღე AI აკუსტიკური წაკითხვა (შესაძლო ვარიანტები, არა დიაგნოზი)",
+  "ცოცხალი ტალღა, დონის ზომა და ჩანაწერის ხარისხის შემოწმება"
  ]
 }
