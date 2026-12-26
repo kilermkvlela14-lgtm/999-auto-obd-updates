@@ -1,15 +1,13 @@
 {
- "versionCode": 54,
- "versionName": "5.13",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_54.apk",
- "sha256": "2fa19417220b795d07f351c20def60a6eea84e36488ebf4318c1e0b3e2727b98",
+ "versionCode": 55,
+ "versionName": "5.14",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_55.apk",
+ "sha256": "ccc3c89d1141f14df851c24ec945774ad63b26dafac465cf8a8f08f3e2662e67",
  "size": 2045057,
  "notes": [
-  "New: Engine Health by Sound — record your engine and get an AI acoustic read (possibilities, not a diagnosis)",
-  "Live waveform, level meter and recording-quality check"
+  "Fix: clarified the note on the Engine Health by Sound results screen"
  ],
  "notes_ka": [
-  "ახალი: ძრავის ჯანმრთელობა ხმით — ჩაწერე ძრავა და მიიღე AI აკუსტიკური წაკითხვა (შესაძლო ვარიანტები, არა დიაგნოზი)",
-  "ცოცხალი ტალღა, დონის ზომა და ჩანაწერის ხარისხის შემოწმება"
+  "გამოსწორება: ხმის შედეგების ეკრანზე შენიშვნა დაზუსტდა"
  ]
 }
