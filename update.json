@@ -1,13 +1,21 @@
 {
- "versionCode": 55,
- "versionName": "5.14",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_55.apk",
- "sha256": "ccc3c89d1141f14df851c24ec945774ad63b26dafac465cf8a8f08f3e2662e67",
- "size": 2045057,
+ "versionCode": 56,
+ "versionName": "5.15",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_56.apk",
+ "sha256": "3c52ad90c15308ba5bf67f8213917ed5801615e47cb44ccd22f4037554521c4b",
+ "size": 2061441,
  "notes": [
-  "Fix: clarified the note on the Engine Health by Sound results screen"
+  "Engine sound: background noise and rhythm are now measured correctly",
+  "New: save this car's own healthy sound and compare with it, without internet",
+  "Engine speed and other car data are recorded together with the sound",
+  "New result \"Not enough evidence\" when no conclusion is possible",
+  "New check: do the sensors agree with each other?"
  ],
  "notes_ka": [
-  "გამოსწორება: ხმის შედეგების ეკრანზე შენიშვნა დაზუსტდა"
+  "ძრავის ხმა: გასწორდა ფონური ხმაურის და რიტმის გაზომვა",
+  "ახალი: მანქანის საკუთარი გამართული ხმის ნიმუშები და შედარება, ინტერნეტის გარეშე",
+  "მანქანის ბრუნები და სხვა მონაცემები იწერება ხმასთან ერთად",
+  "ახალი შედეგი „მონაცემი საკმარისი არ არის“, როცა დასკვნა არ შეიძლება",
+  "ახალი შემოწმება: ემთხვევა თუ არა სენსორები"
  ]
 }

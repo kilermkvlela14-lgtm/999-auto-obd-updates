@@ -426,3 +426,22 @@ New page `p-lfleak` (💧 Leak check button in the Leaf battery section), functi
 - Baseline persisted per VIN in LS `leafLeak`. Warns if the car isn't at rest (|current|>12 A) when reading. Reads only.
 - Also surfaces the pack **HV isolation** value (o.insul, kΩ; <300 flagged) as a separate "leak to car body" readout, honestly labelled whole-pack (can't localise to a cell).
 - **Untestable with real self-discharge in-container**: demo gives two near-identical reads, so detection was verified by injecting a known leaker (cell #50, +40 mV over 6 h → correctly flagged, pack drift 6 mV ignored, module shown). No regression across demo brands. Needs a real baseline→overnight→compare run on the car to confirm thresholds.
+
+## 5.13 / 5.14 — Engine Health by Sound, first version
+- 5.13: native microphone recording (AudioCap), recording-quality score, optional AI text. 5.14: wording of the note only.
+- Two measurements in it were wrong and are replaced in 5.15 (see below).
+
+## 5.15 — Engine sound: correct measurements, car's own healthy sound, car data in step; sensor agreement check
+**Problems confirmed in 5.13/5.14** (artificial signals with known answers + public recordings):
+- "Background noise" compared quiet and loud moments of the same recording, so a steady healthy engine was called noisy (82 of 83 healthy public clips). It never measured the surroundings.
+- Rhythm looked only at 2–40 Hz and took a multiple of the true period: 26.7 / 50 / 83 / 117 per second were all shown as 2–3.
+- Reducing the sample rate without a filter folded high tones down (10 kHz appeared at 1 kHz).
+
+**EngineDsp.java** (new, plain Java, no Android classes, so it is tested on a computer): third-octave levels 20 Hz–16 kHz from the full-rate signal, loudness curve in 4 frequency ranges (0.5 ms), rhythm 5–200 per second (shortest strong repeat, must be equal in both halves, otherwise "none"), rhythm against the car's rpm (2 s pieces, only where rpm is steady within 3 %, must stand out ≥ 10 dB), steadiness (jumps, muted parts). No trained model, no health score, no fault names.
+**AudioCap.java**: two recordings, "surroundings" (engine off, 5 s) and "engine". Background is reported only if really measured (≤ 10 min old, same microphone settings); bands where the engine is < 6 dB above it are not compared. Start time of the sound = AudioRecord time stamps on the boot-time clock (`t0`, `t0Exact`). `micShare` zips engine.wav + surroundings.wav + info.json (no VIN).
+**Car data in step** (`sndCarLoop`): rpm every cycle plus one other supported PID in turn (05 04 0B 10 0E 06 07 08 09 0F 11 42). Every value has its own time (middle of question and answer, ± half) on the same clock (`Native.clock()`). Only supported PIDs; works without an adapter too.
+**Healthy samples** (`sndBase` in localStorage, key = VIN or typed name; max 10 per car and engine-speed zone): saved only by the user after a good, warm, steady recording. ≥ 3 needed. Results: *No clear change* / *The sound has changed* / *Not enough evidence* + reason. Change = three neighbouring third-octave bands each > 8 dB and > 3× spread off, surroundings measured, and seen in two recordings in a row.
+- **Limits are NOT proven on workshop cars.** On a public set (25 cars, uncontrolled phone clips, 3 samples each, idle) this kind of rule called about 9 % of a car's own clips changed, and noticed only about 22 % of clips from other cars. So "no clear change" is not proof of health; the page says so. The real limits must come from the 10-car recordings.
+- AI text is now only on tap (cost), gets the correct numbers, and may not name faulty parts.
+**Sensor agreement** (`svSense`, Service → Checks): manifold vs outside pressure (engine off), two gas pedal sensors, temperatures after standing ≥ 6 h, measured vs wanted λ (closed loop only), car vs adapter 12 V, sensors stuck at −40 °C. Agree / do not agree / not clear; never says which one is wrong. On 129 recorded trips of one real car (Toyota Etios): pressure limit 0 of 126 false; pedal limit (< 0.7) under 1 % false. Throttle A/B was dropped: it did not follow on that healthy car. λ, temperature and 12 V limits have not been tried on real recordings.
+**Checked**: artificial signals, 569 public clips, 44 page checks EN + KA, side-by-side tour 5.14 vs 5.15 with 6 simulated cars, and in an Android 11 emulator: 5.14 with data → installed 5.15 over it → settings and saved keys identical, recording → analysis → zip worked. **Not checked**: a real phone microphone, a real car, a real adapter.
