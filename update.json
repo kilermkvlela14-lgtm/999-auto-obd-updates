@@ -1,21 +1,21 @@
 {
- "versionCode": 56,
- "versionName": "5.15",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_56.apk",
- "sha256": "3c52ad90c15308ba5bf67f8213917ed5801615e47cb44ccd22f4037554521c4b",
+ "versionCode": 57,
+ "versionName": "5.16",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_57.apk",
+ "sha256": "b302f075b5318c5210e522e7f0953ae6b9632778c081fa6e3f866a7acceccc77",
  "size": 2061441,
  "notes": [
-  "Engine sound: background noise and rhythm are now measured correctly",
-  "New: save this car's own healthy sound and compare with it, without internet",
-  "Engine speed and other car data are recorded together with the sound",
-  "New result \"Not enough evidence\" when no conclusion is possible",
-  "New check: do the sensors agree with each other?"
+  "Engine sound is now only in Service",
+  "After recording, the app says if the engine does not sound right and what it may be: timing chain, knock, belt, oil and more",
+  "Choose what you hear and when: the list is sorted by it",
+  "The car's fault codes are used too",
+  "Removed: shop details, customer report and service record"
  ],
  "notes_ka": [
-  "ძრავის ხმა: გასწორდა ფონური ხმაურის და რიტმის გაზომვა",
-  "ახალი: მანქანის საკუთარი გამართული ხმის ნიმუშები და შედარება, ინტერნეტის გარეშე",
-  "მანქანის ბრუნები და სხვა მონაცემები იწერება ხმასთან ერთად",
-  "ახალი შედეგი „მონაცემი საკმარისი არ არის“, როცა დასკვნა არ შეიძლება",
-  "ახალი შემოწმება: ემთხვევა თუ არა სენსორები"
+  "ძრავის ხმა ახლა მხოლოდ სერვისშია",
+  "ჩაწერის ბოლოს აპი გეუბნება, თუ ძრავი ნორმალურად არ ჟღერს და რა შეიძლება იყოს: ჯაჭვი, კაკუნი, ღვედი, ზეთი და სხვა",
+  "აირჩიე, შენ რა გესმის და როდის: სია ამის მიხედვით დალაგდება",
+  "მანქანის შეცდომის კოდებიც მხედველობაში მიიღება",
+  "ამოღებულია სერვისის მონაცემები, კლიენტის ანგარიში და მომსახურების ჩანაწერი"
  ]
 }
