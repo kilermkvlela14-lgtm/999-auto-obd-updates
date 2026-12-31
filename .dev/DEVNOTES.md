@@ -454,3 +454,8 @@ New page `p-lfleak` (💧 Leak check button in the Leaf battery section), functi
 - App code on public clips: own car wrongly "changed" at idle 12 % for one recording, 4 % after two in a row; tappet 62 %, low oil 75 %, belt 73–99 %, misfire 29 % noticed, against other healthy cars of the same collection (6–14 % false there). One collection (Revix knock) failed: no difference. Not proven on workshop cars.
 - Healthy samples saved in 5.15 have no `sharp` values: ticking is compared only after 3 new samples.
 - Removed at the user's request ("remove 999 shop everything"): Service → Shop (Customer report PDF, Service record, Shop details), Shop details in Settings, the report buttons, and the shop's name everywhere. The code is in the 5.15 source if it is ever wanted again. Check results stay on the Service page. Saved shop data on the phone is not deleted, only unused.
+
+## 5.17 (58) — remote block (kill switch), asked for by the user
+- `app-status.json` next to `update.json`: `{"blocked": true|false, "message": "", "message_ka": ""}`. Read natively together with update.json at start, on return after 30 min and every 10 min while open. Turn on / off with `block.sh` (only when the owner says so); `release.sh` does not touch the file.
+- Only a readable `blocked: true/false` changes the state; no internet or no file keeps the last known state, also after a restart. It waits while a scan, coding or erase runs and 8 s after any write. Nothing saved is deleted.
+- Limits: a phone must be online once after the switch; versions before 5.17 cannot be blocked; the owner's phone is blocked too.

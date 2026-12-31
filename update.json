@@ -1,21 +1,15 @@
 {
- "versionCode": 57,
- "versionName": "5.16",
- "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_57.apk",
- "sha256": "b302f075b5318c5210e522e7f0953ae6b9632778c081fa6e3f866a7acceccc77",
+ "versionCode": 58,
+ "versionName": "5.17",
+ "apk": "https://raw.githubusercontent.com/kilermkvlela14-lgtm/999-auto-obd-updates/main/999_AUTO_OBD_58.apk",
+ "sha256": "1579bf7a34048147ce8089907d72098806639dd4045a6127822b53216bf9417b",
  "size": 2061441,
  "notes": [
-  "Engine sound is now only in Service",
-  "After recording, the app says if the engine does not sound right and what it may be: timing chain, knock, belt, oil and more",
-  "Choose what you hear and when: the list is sorted by it",
-  "The car's fault codes are used too",
-  "Removed: shop details, customer report and service record"
+  "The developer can turn the app off and on remotely",
+  "Your saved cars and settings are kept"
  ],
  "notes_ka": [
-  "ძრავის ხმა ახლა მხოლოდ სერვისშია",
-  "ჩაწერის ბოლოს აპი გეუბნება, თუ ძრავი ნორმალურად არ ჟღერს და რა შეიძლება იყოს: ჯაჭვი, კაკუნი, ღვედი, ზეთი და სხვა",
-  "აირჩიე, შენ რა გესმის და როდის: სია ამის მიხედვით დალაგდება",
-  "მანქანის შეცდომის კოდებიც მხედველობაში მიიღება",
-  "ამოღებულია სერვისის მონაცემები, კლიენტის ანგარიში და მომსახურების ჩანაწერი"
+  "დეველოპერს შეუძლია აპის დისტანციურად გამორთვა და ჩართვა",
+  "შენახული მანქანები და პარამეტრები რჩება"
  ]
 }
